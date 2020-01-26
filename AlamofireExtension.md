@@ -26,37 +26,6 @@ All public `SecKey` values for the contained `SecCertificate`s.
 var publicKeys: [SecKey]
 ```
 
-### where ExtendedType == SecTrustResultType
-
-#### isSuccess
-
-Returns whether `self is `.unspecified`or`.proceed\`.
-
-``` swift
-var isSuccess: Bool
-```
-
-### where ExtendedType == OSStatus
-
-#### isSuccess
-
-Returns whether `self` is `errSecSuccess`.
-
-``` swift
-var isSuccess: Bool
-```
-
-### where ExtendedType: URLSessionConfiguration
-
-#### \`default\`
-
-Alamofire's default configuration. Same as `URLSessionConfiguration.default` but adds Alamofire default
-`Accept-Language`, `Accept-Encoding`, and `User-Agent` headers.
-
-``` swift
-var `default`: URLSessionConfiguration
-```
-
 ### where ExtendedType == SecTrust
 
 #### evaluate(afterApplying:)
@@ -202,6 +171,48 @@ func performValidation(forHost host: String) throws
 
 An `AFError.serverTrustEvaluationFailed` instance with a `.defaultEvaluationFailed` reason.
 
+### where ExtendedType == OSStatus
+
+#### isSuccess
+
+Returns whether `self` is `errSecSuccess`.
+
+``` swift
+var isSuccess: Bool
+```
+
+### where ExtendedType: Bundle
+
+#### certificates
+
+Returns all valid `cer`, `crt`, and `der` certificates in the bundle.
+
+``` swift
+var certificates: [SecCertificate]
+```
+
+#### publicKeys
+
+Returns all public keys for the valid certificates in the bundle.
+
+``` swift
+var publicKeys: [SecKey]
+```
+
+#### paths(forResourcesOfTypes:)
+
+Returns all pathnames for the resources identified by the provided file extensions.
+
+``` swift
+func paths(forResourcesOfTypes types: [String]) -> [String]
+```
+
+  - Parameter types: The filename extensions locate.
+
+##### Returns
+
+All pathnames for the given filename extensions.
+
 ### where ExtendedType == SecPolicy
 
 #### \`default\`
@@ -244,37 +255,26 @@ An `AFError.serverTrustEvaluationFailed` error with reason `.revocationPolicyCre
 
 The `SecPolicy`.
 
-### where ExtendedType: Bundle
+### where ExtendedType: URLSessionConfiguration
 
-#### certificates
+#### \`default\`
 
-Returns all valid `cer`, `crt`, and `der` certificates in the bundle.
-
-``` swift
-var certificates: [SecCertificate]
-```
-
-#### publicKeys
-
-Returns all public keys for the valid certificates in the bundle.
+Alamofire's default configuration. Same as `URLSessionConfiguration.default` but adds Alamofire default
+`Accept-Language`, `Accept-Encoding`, and `User-Agent` headers.
 
 ``` swift
-var publicKeys: [SecKey]
+var `default`: URLSessionConfiguration
 ```
 
-#### paths(forResourcesOfTypes:)
+### where ExtendedType == SecTrustResultType
 
-Returns all pathnames for the resources identified by the provided file extensions.
+#### isSuccess
+
+Returns whether `self is `.unspecified`or`.proceed\`.
 
 ``` swift
-func paths(forResourcesOfTypes types: [String]) -> [String]
+var isSuccess: Bool
 ```
-
-  - Parameter types: The filename extensions locate.
-
-##### Returns
-
-All pathnames for the given filename extensions.
 
 ### where ExtendedType == SecCertificate
 

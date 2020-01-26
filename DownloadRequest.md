@@ -320,18 +320,6 @@ If validation fails, subsequent calls to response handlers will have an associat
 
 The request.
 
-## cURLDescription()
-
-cURL representation of the instance.
-
-``` swift
-public func cURLDescription() -> String
-```
-
-### Returns
-
-The cURL equivalent of the instance.
-
 ## \==(lhs:rhs:)
 
 ``` swift
@@ -343,3 +331,15 @@ public static func ==(lhs: Request, rhs: Request) -> Bool
 ``` swift
 public func hash(into hasher: inout Hasher)
 ```
+
+## cURLDescription()
+
+cURL representation of the instance.
+
+``` swift
+public func cURLDescription() -> String
+```
+
+### Returns
+
+The cURL equivalent of the instance.

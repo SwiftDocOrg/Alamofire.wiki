@@ -530,18 +530,6 @@ Sets a handler to be called when the cURL description of the request is availabl
 
 The instance.
 
-## cURLDescription()
-
-cURL representation of the instance.
-
-``` swift
-public func cURLDescription() -> String
-```
-
-### Returns
-
-The cURL equivalent of the instance.
-
 ## \==(lhs:rhs:)
 
 ``` swift
@@ -553,3 +541,15 @@ public static func ==(lhs: Request, rhs: Request) -> Bool
 ``` swift
 public func hash(into hasher: inout Hasher)
 ```
+
+## cURLDescription()
+
+cURL representation of the instance.
+
+``` swift
+public func cURLDescription() -> String
+```
+
+### Returns
+
+The cURL equivalent of the instance.

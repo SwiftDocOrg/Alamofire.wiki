@@ -159,20 +159,6 @@ case urlRequestValidationFailed(reason: URLRequestValidationFailureReason)
 
 ## Properties
 
-## asAFError
-
-Returns the instance cast as an `AFError`.
-
-``` swift
-var asAFError: AFError?
-```
-
-## errorDescription
-
-``` swift
-var errorDescription: String?
-```
-
 ## isSessionDeinitializedError
 
 Returns whether the instance is `.sessionDeinitialized`.
@@ -385,6 +371,20 @@ The `destination` URL of a `.downloadedFileMoveFailed` error.
 
 ``` swift
 var destinationURL: URL?
+```
+
+## asAFError
+
+Returns the instance cast as an `AFError`.
+
+``` swift
+var asAFError: AFError?
+```
+
+## errorDescription
+
+``` swift
+var errorDescription: String?
 ```
 
 ## Methods

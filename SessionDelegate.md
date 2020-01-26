@@ -6,7 +6,7 @@ Class which implements the various `URLSessionDelegate` methods to connect vario
 open class SessionDelegate: NSObject
 ```
 
-`NSObject`, `URLSessionTaskDelegate`, `URLSessionDelegate`, `URLSessionDataDelegate`, `URLSessionDownloadDelegate`
+`NSObject`, `URLSessionDownloadDelegate`, `URLSessionDataDelegate`, `URLSessionTaskDelegate`, `URLSessionDelegate`
 
 ## Initializers
 
@@ -22,6 +22,36 @@ public init(fileManager: FileManager = .default)
     `.default` by default.
 
 ## Methods
+
+## urlSession(\_:downloadTask:didResumeAtOffset:expectedTotalBytes:)
+
+``` swift
+open func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didResumeAtOffset fileOffset: Int64, expectedTotalBytes: Int64)
+```
+
+## urlSession(\_:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:)
+
+``` swift
+open func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64)
+```
+
+## urlSession(\_:downloadTask:didFinishDownloadingTo:)
+
+``` swift
+open func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL)
+```
+
+## urlSession(\_:dataTask:didReceive:)
+
+``` swift
+open func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data)
+```
+
+## urlSession(\_:dataTask:willCacheResponse:completionHandler:)
+
+``` swift
+open func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, willCacheResponse proposedResponse: CachedURLResponse, completionHandler: @escaping (CachedURLResponse?) -> Void)
+```
 
 ## urlSession(\_:task:didReceive:completionHandler:)
 
@@ -69,34 +99,4 @@ open func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWit
 
 ``` swift
 open func urlSession(_ session: URLSession, didBecomeInvalidWithError error: Error?)
-```
-
-## urlSession(\_:dataTask:didReceive:)
-
-``` swift
-open func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data)
-```
-
-## urlSession(\_:dataTask:willCacheResponse:completionHandler:)
-
-``` swift
-open func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, willCacheResponse proposedResponse: CachedURLResponse, completionHandler: @escaping (CachedURLResponse?) -> Void)
-```
-
-## urlSession(\_:downloadTask:didResumeAtOffset:expectedTotalBytes:)
-
-``` swift
-open func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didResumeAtOffset fileOffset: Int64, expectedTotalBytes: Int64)
-```
-
-## urlSession(\_:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:)
-
-``` swift
-open func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64)
-```
-
-## urlSession(\_:downloadTask:didFinishDownloadingTo:)
-
-``` swift
-open func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL)
 ```

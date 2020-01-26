@@ -41,6 +41,12 @@ Value of the header.
 let value: String
 ```
 
+## description
+
+``` swift
+var description: String
+```
+
 ## defaultAcceptEncoding
 
 Returns Alamofire's default `Accept-Encoding` header, appropriate for the encodings supported by particular OS
@@ -126,12 +132,6 @@ let defaultUserAgent: HTTPHeader = {
 See the [User-Agent header documentation](https://tools.ietf.org/html/rfc7231#section-5.5.3).
 
 Example: `iOS Example/1.0 (org.alamofire.iOS-Example; build:1; iOS 13.0.0) Alamofire/5.0.0`
-
-## description
-
-``` swift
-var description: String
-```
 
 ## Methods
 

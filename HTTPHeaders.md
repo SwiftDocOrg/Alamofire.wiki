@@ -6,7 +6,7 @@ An order-preserving and case-insensitive representation of HTTP headers.
 public struct HTTPHeaders
 ```
 
-`CustomStringConvertible`, `ExpressibleByDictionaryLiteral`, `Collection`, `Sequence`, `ExpressibleByArrayLiteral`
+`ExpressibleByDictionaryLiteral`, `CustomStringConvertible`, `ExpressibleByArrayLiteral`, `Sequence`, `Collection`
 
 ## Initializers
 
@@ -181,14 +181,14 @@ public func value(for name: String) -> String?
 
 The value of header, if it exists.
 
-## index(after:)
-
-``` swift
-public func index(after i: Int) -> Int
-```
-
 ## makeIterator()
 
 ``` swift
 public func makeIterator() -> IndexingIterator<[HTTPHeader]>
+```
+
+## index(after:)
+
+``` swift
+public func index(after i: Int) -> Int
 ```
