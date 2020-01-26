@@ -6,7 +6,7 @@ Class which implements the various `URLSessionDelegate` methods to connect vario
 open class SessionDelegate: NSObject
 ```
 
-`NSObject`, `URLSessionDownloadDelegate`, `URLSessionDataDelegate`, `URLSessionTaskDelegate`, `URLSessionDelegate`
+`NSObject`, `URLSessionDataDelegate`, `URLSessionDelegate`, `URLSessionDownloadDelegate`, `URLSessionTaskDelegate`
 
 ## Initializers
 
@@ -22,6 +22,24 @@ public init(fileManager: FileManager = .default)
     `.default` by default.
 
 ## Methods
+
+## urlSession(\_:dataTask:didReceive:)
+
+``` swift
+open func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data)
+```
+
+## urlSession(\_:dataTask:willCacheResponse:completionHandler:)
+
+``` swift
+open func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, willCacheResponse proposedResponse: CachedURLResponse, completionHandler: @escaping (CachedURLResponse?) -> Void)
+```
+
+## urlSession(\_:didBecomeInvalidWithError:)
+
+``` swift
+open func urlSession(_ session: URLSession, didBecomeInvalidWithError error: Error?)
+```
 
 ## urlSession(\_:downloadTask:didResumeAtOffset:expectedTotalBytes:)
 
@@ -39,18 +57,6 @@ open func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask
 
 ``` swift
 open func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL)
-```
-
-## urlSession(\_:dataTask:didReceive:)
-
-``` swift
-open func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data)
-```
-
-## urlSession(\_:dataTask:willCacheResponse:completionHandler:)
-
-``` swift
-open func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, willCacheResponse proposedResponse: CachedURLResponse, completionHandler: @escaping (CachedURLResponse?) -> Void)
 ```
 
 ## urlSession(\_:task:didReceive:completionHandler:)
@@ -93,10 +99,4 @@ open func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWit
 
 ``` swift
 @available(macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, *) open func urlSession(_ session: URLSession, taskIsWaitingForConnectivity task: URLSessionTask)
-```
-
-## urlSession(\_:didBecomeInvalidWithError:)
-
-``` swift
-open func urlSession(_ session: URLSession, didBecomeInvalidWithError error: Error?)
 ```

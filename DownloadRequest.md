@@ -6,7 +6,7 @@
 public class DownloadRequest: Request
 ```
 
-[`Request`](Request), `CustomStringConvertible`, `Equatable`, `Hashable`
+[`Request`](Request), `Hashable`, `Equatable`, `CustomStringConvertible`
 
 ## Nested Types
 
@@ -28,6 +28,14 @@ the options defining how the file should be moved.
 Typealias(context: Optional("DownloadRequest"), attributes: [], modifiers: [public], keyword: "typealias", name: "Destination", initializedType: Optional("(_ temporaryURL: URL,\n                                    _ response: HTTPURLResponse) -> (destinationURL: URL, options: Options)"), genericParameters: [], genericRequirements: [])
 ```
 
+## ValidationResult
+
+Used to represent whether a validation succeeded or failed.
+
+``` swift
+Typealias(context: Optional("Request"), attributes: [], modifiers: [public], keyword: "typealias", name: "ValidationResult", initializedType: Optional("Result<Void, Error>"), genericParameters: [], genericRequirements: [])
+```
+
 ## Validation
 
 A closure used to validate a request that takes a URL request, a URL response, a temporary URL and a
@@ -35,14 +43,6 @@ destination URL, and returns whether the request was valid.
 
 ``` swift
 Typealias(context: Optional("DownloadRequest"), attributes: [], modifiers: [public], keyword: "typealias", name: "Validation", initializedType: Optional("(_ request: URLRequest?,\n                                   _ response: HTTPURLResponse,\n                                   _ fileURL: URL?)\n        -> ValidationResult"), genericParameters: [], genericRequirements: [])
-```
-
-## ValidationResult
-
-Used to represent whether a validation succeeded or failed.
-
-``` swift
-Typealias(context: Optional("Request"), attributes: [], modifiers: [public], keyword: "typealias", name: "ValidationResult", initializedType: Optional("Result<Void, Error>"), genericParameters: [], genericRequirements: [])
 ```
 
 ## Properties
@@ -185,6 +185,30 @@ Validates the request, using the specified closure.
 
 The instance.
 
+## cURLDescription()
+
+cURL representation of the instance.
+
+``` swift
+public func cURLDescription() -> String
+```
+
+### Returns
+
+The cURL equivalent of the instance.
+
+## hash(into:)
+
+``` swift
+public func hash(into hasher: inout Hasher)
+```
+
+## \==(lhs:rhs:)
+
+``` swift
+public static func ==(lhs: Request, rhs: Request) -> Bool
+```
+
 ## response(queue:completionHandler:)
 
 Adds a handler to be called once the request has finished.
@@ -319,27 +343,3 @@ If validation fails, subsequent calls to response handlers will have an associat
 ### Returns
 
 The request.
-
-## \==(lhs:rhs:)
-
-``` swift
-public static func ==(lhs: Request, rhs: Request) -> Bool
-```
-
-## hash(into:)
-
-``` swift
-public func hash(into hasher: inout Hasher)
-```
-
-## cURLDescription()
-
-cURL representation of the instance.
-
-``` swift
-public func cURLDescription() -> String
-```
-
-### Returns
-
-The cURL equivalent of the instance.

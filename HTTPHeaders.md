@@ -6,7 +6,7 @@ An order-preserving and case-insensitive representation of HTTP headers.
 public struct HTTPHeaders
 ```
 
-`ExpressibleByDictionaryLiteral`, `CustomStringConvertible`, `ExpressibleByArrayLiteral`, `Sequence`, `Collection`
+`ExpressibleByArrayLiteral`, `Collection`, `ExpressibleByDictionaryLiteral`, `Sequence`, `CustomStringConvertible`
 
 ## Initializers
 
@@ -36,16 +36,16 @@ and value encountered.
 public init(_ dictionary: [String: String])
 ```
 
-## init(dictionaryLiteral:)
-
-``` swift
-public init(dictionaryLiteral elements: (String, String))
-```
-
 ## init(arrayLiteral:)
 
 ``` swift
 public init(arrayLiteral elements: HTTPHeader)
+```
+
+## init(dictionaryLiteral:)
+
+``` swift
+public init(dictionaryLiteral elements: (String, String))
 ```
 
 ## Properties
@@ -60,12 +60,6 @@ var dictionary: [String: String]
 
 This representation does not preserve the current order of the instance.
 
-## description
-
-``` swift
-var description: String
-```
-
 ## startIndex
 
 ``` swift
@@ -76,6 +70,12 @@ var startIndex: Int
 
 ``` swift
 var endIndex: Int
+```
+
+## description
+
+``` swift
+var description: String
 ```
 
 ## \`default\`
@@ -181,14 +181,14 @@ public func value(for name: String) -> String?
 
 The value of header, if it exists.
 
-## makeIterator()
-
-``` swift
-public func makeIterator() -> IndexingIterator<[HTTPHeader]>
-```
-
 ## index(after:)
 
 ``` swift
 public func index(after i: Int) -> Int
+```
+
+## makeIterator()
+
+``` swift
+public func makeIterator() -> IndexingIterator<[HTTPHeader]>
 ```

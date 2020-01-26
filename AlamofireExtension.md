@@ -8,22 +8,14 @@ public struct AlamofireExtension<ExtendedType>
 
 ## Generically Constrained Members
 
-### where ExtendedType == \[SecCertificate\]
+### where ExtendedType == SecCertificate
 
-#### data
+#### publicKey
 
-All `Data` values for the contained `SecCertificate`s.
-
-``` swift
-var data: [Data]
-```
-
-#### publicKeys
-
-All public `SecKey` values for the contained `SecCertificate`s.
+The public key for `self`, if it can be extracted.
 
 ``` swift
-var publicKeys: [SecKey]
+var publicKey: SecKey?
 ```
 
 ### where ExtendedType == SecTrust
@@ -213,6 +205,34 @@ func paths(forResourcesOfTypes types: [String]) -> [String]
 
 All pathnames for the given filename extensions.
 
+### where ExtendedType == SecTrustResultType
+
+#### isSuccess
+
+Returns whether `self is `.unspecified`or`.proceed\`.
+
+``` swift
+var isSuccess: Bool
+```
+
+### where ExtendedType == \[SecCertificate\]
+
+#### data
+
+All `Data` values for the contained `SecCertificate`s.
+
+``` swift
+var data: [Data]
+```
+
+#### publicKeys
+
+All public `SecKey` values for the contained `SecCertificate`s.
+
+``` swift
+var publicKeys: [SecKey]
+```
+
 ### where ExtendedType == SecPolicy
 
 #### \`default\`
@@ -264,24 +284,4 @@ Alamofire's default configuration. Same as `URLSessionConfiguration.default` but
 
 ``` swift
 var `default`: URLSessionConfiguration
-```
-
-### where ExtendedType == SecTrustResultType
-
-#### isSuccess
-
-Returns whether `self is `.unspecified`or`.proceed\`.
-
-``` swift
-var isSuccess: Bool
-```
-
-### where ExtendedType == SecCertificate
-
-#### publicKey
-
-The public key for `self`, if it can be extracted.
-
-``` swift
-var publicKey: SecKey?
 ```

@@ -7,7 +7,7 @@ handling.
 public class Request
 ```
 
-`CustomStringConvertible`, `Equatable`, `Hashable`
+`Hashable`, `Equatable`, `CustomStringConvertible`
 
 ## Nested Types
 
@@ -530,18 +530,6 @@ Sets a handler to be called when the cURL description of the request is availabl
 
 The instance.
 
-## \==(lhs:rhs:)
-
-``` swift
-public static func ==(lhs: Request, rhs: Request) -> Bool
-```
-
-## hash(into:)
-
-``` swift
-public func hash(into hasher: inout Hasher)
-```
-
 ## cURLDescription()
 
 cURL representation of the instance.
@@ -553,3 +541,15 @@ public func cURLDescription() -> String
 ### Returns
 
 The cURL equivalent of the instance.
+
+## hash(into:)
+
+``` swift
+public func hash(into hasher: inout Hasher)
+```
+
+## \==(lhs:rhs:)
+
+``` swift
+public static func ==(lhs: Request, rhs: Request) -> Bool
+```

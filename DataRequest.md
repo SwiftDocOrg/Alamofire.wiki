@@ -6,13 +6,21 @@
 public class DataRequest: Request
 ```
 
-[`Request`](Request), `CustomStringConvertible`, `Equatable`, `Hashable`
+[`Request`](Request), `Hashable`, `Equatable`, `CustomStringConvertible`
 
 ## Nested Types
 
   - Request.MIMEType
 
 ## Nested Type Aliases
+
+## ValidationResult
+
+Used to represent whether a validation succeeded or failed.
+
+``` swift
+Typealias(context: Optional("Request"), attributes: [], modifiers: [public], keyword: "typealias", name: "ValidationResult", initializedType: Optional("Result<Void, Error>"), genericParameters: [], genericRequirements: [])
+```
 
 ## Validation
 
@@ -21,14 +29,6 @@ request was valid.
 
 ``` swift
 Typealias(context: Optional("DataRequest"), attributes: [], modifiers: [public], keyword: "typealias", name: "Validation", initializedType: Optional("(URLRequest?, HTTPURLResponse, Data?) -> ValidationResult"), genericParameters: [], genericRequirements: [])
-```
-
-## ValidationResult
-
-Used to represent whether a validation succeeded or failed.
-
-``` swift
-Typealias(context: Optional("Request"), attributes: [], modifiers: [public], keyword: "typealias", name: "ValidationResult", initializedType: Optional("Result<Void, Error>"), genericParameters: [], genericRequirements: [])
 ```
 
 ## Properties
@@ -75,6 +75,24 @@ Validates the request, using the specified closure.
 ### Returns
 
 The instance.
+
+## cURLDescription()
+
+cURL representation of the instance.
+
+``` swift
+public func cURLDescription() -> String
+```
+
+### Returns
+
+The cURL equivalent of the instance.
+
+## hash(into:)
+
+``` swift
+public func hash(into hasher: inout Hasher)
+```
 
 ## response(queue:completionHandler:)
 
@@ -235,21 +253,3 @@ The request.
 ``` swift
 public static func ==(lhs: Request, rhs: Request) -> Bool
 ```
-
-## hash(into:)
-
-``` swift
-public func hash(into hasher: inout Hasher)
-```
-
-## cURLDescription()
-
-cURL representation of the instance.
-
-``` swift
-public func cURLDescription() -> String
-```
-
-### Returns
-
-The cURL equivalent of the instance.
