@@ -1,6 +1,6 @@
 # Types
 
-  - [AF](AF)
+  - [AF](AF.md)
   - [AFError](AFError)
   - [AFError.MultipartEncodingFailureReason](AFError_MultipartEncodingFailureReason)
   - [AFError.ParameterEncoderFailureReason](AFError_ParameterEncoderFailureReason)
