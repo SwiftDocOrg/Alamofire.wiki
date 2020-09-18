@@ -8,7 +8,7 @@ public enum RetryResult
 
 ## Enumeration Cases
 
-## retry
+### `retry`
 
 Retry should be attempted immediately.
 
@@ -16,15 +16,15 @@ Retry should be attempted immediately.
 case retry
 ```
 
-## retryWithDelay
+### `retryWithDelay`
 
 Retry should be attempted after the associated `TimeInterval`.
 
 ``` swift
-case retryWithDelay(: TimeInterval)
+case retryWithDelay(:​ TimeInterval)
 ```
 
-## doNotRetry
+### `doNotRetry`
 
 Do not retry.
 
@@ -32,10 +32,10 @@ Do not retry.
 case doNotRetry
 ```
 
-## doNotRetryWithError
+### `doNotRetryWithError`
 
 Do not retry due to the associated `AFError`.
 
 ``` swift
-case doNotRetryWithError(: Error)
+case doNotRetryWithError(:​ Error)
 ```

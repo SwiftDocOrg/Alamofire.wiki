@@ -6,20 +6,20 @@ Any type which can decode `Data` into a `Decodable` type.
 public protocol DataDecoder
 ```
 
-## Required Methods
+## Requirements
 
-## decode(\_:from:)
+## decode(\_:​from:​)
 
 Decode `Data` into the provided type.
 
 ``` swift
-func decode<D: Decodable>(_ type: D.Type, from data: Data) throws  -> D
+func decode<D:​ Decodable>(_ type:​ D.Type, from data:​ Data) throws -> D
 ```
 
 ### Parameters
 
-  - type: The `Type` to be decoded.
-  - data: The `Data` to be decoded.
+  - type:​ The `Type` to be decoded.
+  - data:​ The `Data` to be decoded.
 
 ### Throws
 

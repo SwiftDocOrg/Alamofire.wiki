@@ -4,91 +4,93 @@ A retry policy that retries requests using an exponential backoff for allowed HT
 as well as certain types of networking errors.
 
 ``` swift
-open class RetryPolicy: RequestInterceptor
+open class RetryPolicy:​ RequestInterceptor
 ```
 
-[`RequestInterceptor`](RequestInterceptor)
+## Inheritance
+
+[`RequestInterceptor`](./RequestInterceptor)
 
 ## Initializers
 
-## init(retryLimit:exponentialBackoffBase:exponentialBackoffScale:retryableHTTPMethods:retryableHTTPStatusCodes:retryableURLErrorCodes:)
+### `init(retryLimit:​exponentialBackoffBase:​exponentialBackoffScale:​retryableHTTPMethods:​retryableHTTPStatusCodes:​retryableURLErrorCodes:​)`
 
 Creates an `ExponentialBackoffRetryPolicy` from the specified parameters.
 
 ``` swift
-public init(retryLimit: UInt = RetryPolicy.defaultRetryLimit, exponentialBackoffBase: UInt = RetryPolicy.defaultExponentialBackoffBase, exponentialBackoffScale: Double = RetryPolicy.defaultExponentialBackoffScale, retryableHTTPMethods: Set<HTTPMethod> = RetryPolicy.defaultRetryableHTTPMethods, retryableHTTPStatusCodes: Set<Int> = RetryPolicy.defaultRetryableHTTPStatusCodes, retryableURLErrorCodes: Set<URLError.Code> = RetryPolicy.defaultRetryableURLErrorCodes)
+public init(retryLimit:​ UInt = RetryPolicy.defaultRetryLimit, exponentialBackoffBase:​ UInt = RetryPolicy.defaultExponentialBackoffBase, exponentialBackoffScale:​ Double = RetryPolicy.defaultExponentialBackoffScale, retryableHTTPMethods:​ Set<HTTPMethod> = RetryPolicy.defaultRetryableHTTPMethods, retryableHTTPStatusCodes:​ Set<Int> = RetryPolicy.defaultRetryableHTTPStatusCodes, retryableURLErrorCodes:​ Set<URLError.Code> = RetryPolicy.defaultRetryableURLErrorCodes)
 ```
 
-### Parameters
+#### Parameters
 
-  - retryLimit: The total number of times the request is allowed to be retried. `2` by default.
-  - exponentialBackoffBase: The base of the exponential backoff policy. `2` by default.
-  - exponentialBackoffScale: The scale of the exponential backoff. `0.5` by default.
-  - retryableHTTPMethods: The HTTP methods that are allowed to be retried. `RetryPolicy.defaultRetryableHTTPMethods` by default.
-  - retryableHTTPStatusCodes: The HTTP status codes that are automatically retried by the policy. `RetryPolicy.defaultRetryableHTTPStatusCodes` by default.
-  - retryableURLErrorCodes: The URL error codes that are automatically retried by the policy. `RetryPolicy.defaultRetryableURLErrorCodes` by default.
+  - retryLimit:​ The total number of times the request is allowed to be retried. `2` by default.
+  - exponentialBackoffBase:​ The base of the exponential backoff policy. `2` by default.
+  - exponentialBackoffScale:​ The scale of the exponential backoff. `0.5` by default.
+  - retryableHTTPMethods:​ The HTTP methods that are allowed to be retried. `RetryPolicy.defaultRetryableHTTPMethods` by default.
+  - retryableHTTPStatusCodes:​ The HTTP status codes that are automatically retried by the policy. `RetryPolicy.defaultRetryableHTTPStatusCodes` by default.
+  - retryableURLErrorCodes:​ The URL error codes that are automatically retried by the policy. `RetryPolicy.defaultRetryableURLErrorCodes` by default.
 
 ## Properties
 
-## defaultRetryLimit
+### `defaultRetryLimit`
 
 The default retry limit for retry policies.
 
 ``` swift
-let defaultRetryLimit: UInt = 2
+let defaultRetryLimit:​ UInt = 2
 ```
 
-## defaultExponentialBackoffBase
+### `defaultExponentialBackoffBase`
 
 The default exponential backoff base for retry policies (must be a minimum of 2).
 
 ``` swift
-let defaultExponentialBackoffBase: UInt = 2
+let defaultExponentialBackoffBase:​ UInt = 2
 ```
 
-## defaultExponentialBackoffScale
+### `defaultExponentialBackoffScale`
 
 The default exponential backoff scale for retry policies.
 
 ``` swift
-let defaultExponentialBackoffScale: Double = 0.5
+let defaultExponentialBackoffScale:​ Double = 0.5
 ```
 
-## defaultRetryableHTTPMethods
+### `defaultRetryableHTTPMethods`
 
 The default HTTP methods to retry.
-See [RFC 2616 - Section 9.1.2](https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html) for more information.
+See [RFC 2616 - Section 9.1.2](https:​//www.w3.org/Protocols/rfc2616/rfc2616-sec9.html) for more information.
 
 ``` swift
-let defaultRetryableHTTPMethods: Set<HTTPMethod> = [.delete, // [Delete](https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.7) - not always idempotent
-                                                                      .get, // [GET](https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.3) - generally idempotent
-                                                                      .head, // [HEAD](https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.4) - generally idempotent
-                                                                      .options, // [OPTIONS](https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.2) - inherently idempotent
-                                                                      .put, // [PUT](https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.6) - not always idempotent
-                                                                      .trace // [TRACE](https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.8) - inherently idempotent
+let defaultRetryableHTTPMethods:​ Set<HTTPMethod> = [.delete, // [Delete](https:​//www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.7) - not always idempotent
+                                                                      .get, // [GET](https:​//www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.3) - generally idempotent
+                                                                      .head, // [HEAD](https:​//www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.4) - generally idempotent
+                                                                      .options, // [OPTIONS](https:​//www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.2) - inherently idempotent
+                                                                      .put, // [PUT](https:​//www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.6) - not always idempotent
+                                                                      .trace // [TRACE](https:​//www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.8) - inherently idempotent
     ]
 ```
 
-## defaultRetryableHTTPStatusCodes
+### `defaultRetryableHTTPStatusCodes`
 
 The default HTTP status codes to retry.
-See [RFC 2616 - Section 10](https://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10) for more information.
+See [RFC 2616 - Section 10](https:​//www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10) for more information.
 
 ``` swift
-let defaultRetryableHTTPStatusCodes: Set<Int> = [408, // [Request Timeout](https://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.4.9)
-                                                                   500, // [Internal Server Error](https://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.5.1)
-                                                                   502, // [Bad Gateway](https://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.5.3)
-                                                                   503, // [Service Unavailable](https://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.5.4)
-                                                                   504 // [Gateway Timeout](https://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.5.5)
+let defaultRetryableHTTPStatusCodes:​ Set<Int> = [408, // [Request Timeout](https:​//www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.4.9)
+                                                                   500, // [Internal Server Error](https:​//www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.5.1)
+                                                                   502, // [Bad Gateway](https:​//www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.5.3)
+                                                                   503, // [Service Unavailable](https:​//www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.5.4)
+                                                                   504 // [Gateway Timeout](https:​//www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.5.5)
     ]
 ```
 
-## defaultRetryableURLErrorCodes
+### `defaultRetryableURLErrorCodes`
 
 The default URL error codes to retry.
 
 ``` swift
-let defaultRetryableURLErrorCodes: Set<URLError.Code> = [// [Security] App Transport Security disallowed a connection because there is no secure network connection.
+let defaultRetryableURLErrorCodes:​ Set<URLError.Code> = [// [Security] App Transport Security disallowed a connection because there is no secure network connection.
         //   - [Disabled] ATS settings do not change at runtime.
         // .appTransportSecurityRequiresSecureConnection,
 
@@ -292,70 +294,58 @@ let defaultRetryableURLErrorCodes: Set<URLError.Code> = [// [Security] App Trans
     ]
 ```
 
-## retryLimit
+### `retryLimit`
 
 The total number of times the request is allowed to be retried.
 
 ``` swift
-let retryLimit: UInt
+let retryLimit:​ UInt
 ```
 
-## exponentialBackoffBase
+### `exponentialBackoffBase`
 
 The base of the exponential backoff policy (should always be greater than or equal to 2).
 
 ``` swift
-let exponentialBackoffBase: UInt
+let exponentialBackoffBase:​ UInt
 ```
 
-## exponentialBackoffScale
+### `exponentialBackoffScale`
 
 The scale of the exponential backoff.
 
 ``` swift
-let exponentialBackoffScale: Double
+let exponentialBackoffScale:​ Double
 ```
 
-## retryableHTTPMethods
+### `retryableHTTPMethods`
 
 The HTTP methods that are allowed to be retried.
 
 ``` swift
-let retryableHTTPMethods: Set<HTTPMethod>
+let retryableHTTPMethods:​ Set<HTTPMethod>
 ```
 
-## retryableHTTPStatusCodes
+### `retryableHTTPStatusCodes`
 
 The HTTP status codes that are automatically retried by the policy.
 
 ``` swift
-let retryableHTTPStatusCodes: Set<Int>
+let retryableHTTPStatusCodes:​ Set<Int>
 ```
 
-## retryableURLErrorCodes
+### `retryableURLErrorCodes`
 
 The URL error codes that are automatically retried by the policy.
 
 ``` swift
-let retryableURLErrorCodes: Set<URLError.Code>
+let retryableURLErrorCodes:​ Set<URLError.Code>
 ```
 
 ## Methods
 
-## retry(\_:for:dueTo:completion:)
+### `retry(_:​for:​dueTo:​completion:​)`
 
 ``` swift
-open func retry(_ request: Request, for session: Session, dueTo error: Error, completion: @escaping (RetryResult) -> Void)
-```
-
-## adapt(\_:for:completion:)
-
-``` swift
-public func adapt(_ urlRequest: URLRequest, for session: Session, completion: @escaping (Result<URLRequest, Error>) -> Void)
-```
-
-## retry(\_:for:dueTo:completion:)
-
-``` swift
-public func retry(_ request: Request, for session: Session, dueTo error: Error, completion: @escaping (RetryResult) -> Void)
+open func retry(_ request:​ Request, for session:​ Session, dueTo error:​ Error, completion:​ @escaping (RetryResult) -> Void)
 ```

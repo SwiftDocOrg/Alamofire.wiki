@@ -8,7 +8,7 @@ public enum ParameterEncodingFailureReason
 
 ## Enumeration Cases
 
-## missingURL
+### `missingURL`
 
 The `URLRequest` did not have a `URL` to encode.
 
@@ -16,18 +16,18 @@ The `URLRequest` did not have a `URL` to encode.
 case missingURL
 ```
 
-## jsonEncodingFailed
+### `jsonEncodingFailed`
 
 JSON serialization failed with an underlying system error during the encoding process.
 
 ``` swift
-case jsonEncodingFailed(error: Error)
+case jsonEncodingFailed(error:​ Error)
 ```
 
-## customEncodingFailed
+### `customEncodingFailed`
 
 Custom parameter encoding failed due to the associated `Error`.
 
 ``` swift
-case customEncodingFailed(error: Error)
+case customEncodingFailed(error:​ Error)
 ```

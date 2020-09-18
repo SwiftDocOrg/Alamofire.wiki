@@ -8,7 +8,7 @@ public enum DateEncoding
 
 ## Enumeration Cases
 
-## deferredToDate
+### `deferredToDate`
 
 Defers encoding to the `Date` type. This is the default encoding.
 
@@ -16,7 +16,7 @@ Defers encoding to the `Date` type. This is the default encoding.
 case deferredToDate
 ```
 
-## secondsSince1970
+### `secondsSince1970`
 
 Encodes `Date`s as seconds since midnight UTC on January 1, 1970.
 
@@ -24,7 +24,7 @@ Encodes `Date`s as seconds since midnight UTC on January 1, 1970.
 case secondsSince1970
 ```
 
-## millisecondsSince1970
+### `millisecondsSince1970`
 
 Encodes `Date`s as milliseconds since midnight UTC on January 1, 1970.
 
@@ -32,7 +32,7 @@ Encodes `Date`s as milliseconds since midnight UTC on January 1, 1970.
 case millisecondsSince1970
 ```
 
-## iso8601
+### `iso8601`
 
 Encodes `Date`s according to the ISO8601 and RFC3339 standards.
 
@@ -40,18 +40,18 @@ Encodes `Date`s according to the ISO8601 and RFC3339 standards.
 case iso8601
 ```
 
-## formatted
+### `formatted`
 
 Encodes `Date`s using the given `DateFormatter`.
 
 ``` swift
-case formatted(: DateFormatter)
+case formatted(:​ DateFormatter)
 ```
 
-## custom
+### `custom`
 
 Encodes `Date`s using the given closure.
 
 ``` swift
-case custom(: (Date) throws -> String)
+case custom(:​ (Date) throws -> String)
 ```

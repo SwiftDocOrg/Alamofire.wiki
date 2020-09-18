@@ -1,9 +1,7 @@
 # NetworkReachabilityManager.NetworkReachabilityStatus
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 Defines the various states of network reachability.
@@ -13,21 +11,14 @@ public enum NetworkReachabilityStatus
 ```
 
 </dd>
-
 </dl>
-
-## Nested Types
-
-  - [NetworkReachabilityManager.NetworkReachabilityStatus.ConnectionType](NetworkReachabilityManager_NetworkReachabilityStatus_ConnectionType)
 
 ## Enumeration Cases
 
-## unknown
+### `unknown`
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 It is unknown whether the network is reachable.
@@ -37,15 +28,12 @@ case unknown
 ```
 
 </dd>
-
 </dl>
 
-## notReachable
+### `notReachable`
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 The network is not reachable.
@@ -55,23 +43,19 @@ case notReachable
 ```
 
 </dd>
-
 </dl>
 
-## reachable
+### `reachable`
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 The network is reachable on the associated `ConnectionType`.
 
 ``` swift
-case reachable(: ConnectionType)
+case reachable(:​ ConnectionType)
 ```
 
 </dd>
-
 </dl>

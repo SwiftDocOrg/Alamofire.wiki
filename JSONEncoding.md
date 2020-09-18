@@ -4,74 +4,78 @@ Uses `JSONSerialization` to create a JSON representation of the parameters objec
 request. The `Content-Type` HTTP header field of an encoded request is set to `application/json`.
 
 ``` swift
-public struct JSONEncoding: ParameterEncoding
+public struct JSONEncoding:​ ParameterEncoding
 ```
 
-[`ParameterEncoding`](ParameterEncoding)
+## Inheritance
+
+[`ParameterEncoding`](./ParameterEncoding)
 
 ## Initializers
 
-## init(options:)
+### `init(options:​)`
 
 Creates an instance using the specified `WritingOptions`.
 
 ``` swift
-public init(options: JSONSerialization.WritingOptions = [])
+public init(options:​ JSONSerialization.WritingOptions = [])
 ```
 
-  - Parameter options: `JSONSerialization.WritingOptions` to use.
+#### Parameters
+
+  - options:​ `JSONSerialization.WritingOptions` to use.
 
 ## Properties
 
-## \`default\`
+### `` `default` ``
 
 Returns a `JSONEncoding` instance with default writing options.
 
 ``` swift
-var `default`: JSONEncoding
+var `default`:​ JSONEncoding
 ```
 
-## prettyPrinted
+### `prettyPrinted`
 
 Returns a `JSONEncoding` instance with `.prettyPrinted` writing options.
 
 ``` swift
-var prettyPrinted: JSONEncoding
+var prettyPrinted:​ JSONEncoding
 ```
 
-## options
+### `options`
 
 The options for writing the parameters as JSON data.
 
 ``` swift
-let options: JSONSerialization.WritingOptions
+let options:​ JSONSerialization.WritingOptions
 ```
 
 ## Methods
 
-## encode(\_:with:)
+### `encode(_:​with:​)`
 
 ``` swift
-public func encode(_ urlRequest: URLRequestConvertible, with parameters: Parameters?) throws  -> URLRequest
+public func encode(_ urlRequest:​ URLRequestConvertible, with parameters:​ Parameters?) throws -> URLRequest
 ```
 
-## encode(\_:withJSONObject:)
+### `encode(_:​withJSONObject:​)`
 
 Encodes any JSON compatible object into a `URLRequest`.
 
 ``` swift
-public func encode(_ urlRequest: URLRequestConvertible, withJSONObject jsonObject: Any? = nil) throws  -> URLRequest
+public func encode(_ urlRequest:​ URLRequestConvertible, withJSONObject jsonObject:​ Any? = nil) throws -> URLRequest
 ```
 
-### Parameters
+#### Parameters
 
-  - urlRequest: `URLRequestConvertible` value into which the object will be encoded.
-  - jsonObject: `Any` value (must be JSON compatible`to be encoded into the`URLRequest`. `nil\` by default.
+  - urlRequest:​ `URLRequestConvertible` value into which the object will be encoded.
+  - jsonObject:​ `Any` value (must be JSON compatible`to be encoded into the`URLRequest`. `nil\` by default.
 
-### Throws
+#### Throws
 
 Any `Error` produced during encoding.
 
-### Returns
+#### Returns
 
 The encoded `URLRequest`.

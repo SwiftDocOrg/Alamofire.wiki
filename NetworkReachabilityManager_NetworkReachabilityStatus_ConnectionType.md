@@ -1,9 +1,7 @@
 # NetworkReachabilityManager.NetworkReachabilityStatus.ConnectionType
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 Defines the various connection types detected by reachability flags.
@@ -13,17 +11,14 @@ public enum ConnectionType
 ```
 
 </dd>
-
 </dl>
 
 ## Enumeration Cases
 
-## ethernetOrWiFi
+### `ethernetOrWiFi`
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 The connection type is either over Ethernet or WiFi.
@@ -33,15 +28,12 @@ case ethernetOrWiFi
 ```
 
 </dd>
-
 </dl>
 
-## cellular
+### `cellular`
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 The connection type is a cellular connection.
@@ -51,5 +43,4 @@ case cellular
 ```
 
 </dd>
-
 </dl>

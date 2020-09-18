@@ -6,54 +6,54 @@
 public struct Redirector
 ```
 
-[`RedirectHandler`](RedirectHandler)
+## Inheritance
 
-## Nested Types
-
-  - [Redirector.Behavior](Redirector_Behavior)
+[`RedirectHandler`](./RedirectHandler)
 
 ## Initializers
 
-## init(behavior:)
+### `init(behavior:​)`
 
 Creates a `Redirector` instance from the `Behavior`.
 
 ``` swift
-public init(behavior: Behavior)
+public init(behavior:​ Behavior)
 ```
 
-  - Parameter behavior: The `Behavior`.
+#### Parameters
+
+  - behavior:​ The `Behavior`.
 
 ## Properties
 
-## follow
+### `follow`
 
 Returns a `Redirector` with a `.follow` `Behavior`.
 
 ``` swift
-let follow = Redirector(behavior: .follow)
+let follow
 ```
 
-## doNotFollow
+### `doNotFollow`
 
 Returns a `Redirector` with a `.doNotFollow` `Behavior`.
 
 ``` swift
-let doNotFollow = Redirector(behavior: .doNotFollow)
+let doNotFollow
 ```
 
-## behavior
+### `behavior`
 
 The `Behavior` of the `Redirector`.
 
 ``` swift
-let behavior: Behavior
+let behavior:​ Behavior
 ```
 
 ## Methods
 
-## task(\_:willBeRedirectedTo:for:completion:)
+### `task(_:​willBeRedirectedTo:​for:​completion:​)`
 
 ``` swift
-public func task(_ task: URLSessionTask, willBeRedirectedTo request: URLRequest, for response: HTTPURLResponse, completion: @escaping (URLRequest?) -> Void)
+public func task(_ task:​ URLSessionTask, willBeRedirectedTo request:​ URLRequest, for response:​ HTTPURLResponse, completion:​ @escaping (URLRequest?) -> Void)
 ```

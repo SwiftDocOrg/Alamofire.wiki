@@ -20,142 +20,136 @@ strategy is used, which formats dates from their structure.
 `SpaceEncoding` can be used to configure how spaces are encoded. Modern encodings use percent replacement (`%20`),
 while older encodings may expect spaces to be replaced with `+`.
 
-This type is largely based on Vapor's [`url-encoded-form`](https://github.com/vapor/url-encoded-form) project.
-
-## Nested Types
-
-  - [URLEncodedFormEncoder.ArrayEncoding](URLEncodedFormEncoder_ArrayEncoding)
-  - [URLEncodedFormEncoder.BoolEncoding](URLEncodedFormEncoder_BoolEncoding)
-  - [URLEncodedFormEncoder.DataEncoding](URLEncodedFormEncoder_DataEncoding)
-  - [URLEncodedFormEncoder.DateEncoding](URLEncodedFormEncoder_DateEncoding)
-  - [URLEncodedFormEncoder.KeyEncoding](URLEncodedFormEncoder_KeyEncoding)
-  - [URLEncodedFormEncoder.SpaceEncoding](URLEncodedFormEncoder_SpaceEncoding)
-  - [URLEncodedFormEncoder.Error](URLEncodedFormEncoder_Error)
+This type is largely based on Vapor's [`url-encoded-form`](https:​//github.com/vapor/url-encoded-form) project.
 
 ## Initializers
 
-## init(alphabetizeKeyValuePairs:arrayEncoding:boolEncoding:dataEncoding:dateEncoding:keyEncoding:spaceEncoding:allowedCharacters:)
+### `init(alphabetizeKeyValuePairs:​arrayEncoding:​boolEncoding:​dataEncoding:​dateEncoding:​keyEncoding:​spaceEncoding:​allowedCharacters:​)`
 
 Creates an instance from the supplied parameters.
 
 ``` swift
-public init(alphabetizeKeyValuePairs: Bool = true, arrayEncoding: ArrayEncoding = .brackets, boolEncoding: BoolEncoding = .numeric, dataEncoding: DataEncoding = .base64, dateEncoding: DateEncoding = .deferredToDate, keyEncoding: KeyEncoding = .useDefaultKeys, spaceEncoding: SpaceEncoding = .percentEscaped, allowedCharacters: CharacterSet = .afURLQueryAllowed)
+public init(alphabetizeKeyValuePairs:​ Bool = true, arrayEncoding:​ ArrayEncoding = .brackets, boolEncoding:​ BoolEncoding = .numeric, dataEncoding:​ DataEncoding = .base64, dateEncoding:​ DateEncoding = .deferredToDate, keyEncoding:​ KeyEncoding = .useDefaultKeys, spaceEncoding:​ SpaceEncoding = .percentEscaped, allowedCharacters:​ CharacterSet = .afURLQueryAllowed)
 ```
 
-### Parameters
+#### Parameters
 
-  - alphabetizeKeyValuePairs: Whether or not to sort the encoded key value pairs. `true` by default.
-  - arrayEncoding: The `ArrayEncoding` to use. `.brackets` by default.
-  - boolEncoding: The `BoolEncoding` to use. `.numeric` by default.
-  - dataEncoding: The `DataEncoding` to use. `.base64` by default.
-  - dateEncoding: The `DateEncoding` to use. `.deferredToDate` by default.
-  - keyEncoding: The `KeyEncoding` to use. `.useDefaultKeys` by default.
-  - spaceEncoding: The `SpaceEncoding` to use. `.percentEscaped` by default.
-  - allowedCharacters: The `CharacterSet` of allowed (non-escaped) characters. `.afURLQueryAllowed` by default.
+  - alphabetizeKeyValuePairs:​ Whether or not to sort the encoded key value pairs. `true` by default.
+  - arrayEncoding:​ The `ArrayEncoding` to use. `.brackets` by default.
+  - boolEncoding:​ The `BoolEncoding` to use. `.numeric` by default.
+  - dataEncoding:​ The `DataEncoding` to use. `.base64` by default.
+  - dateEncoding:​ The `DateEncoding` to use. `.deferredToDate` by default.
+  - keyEncoding:​ The `KeyEncoding` to use. `.useDefaultKeys` by default.
+  - spaceEncoding:​ The `SpaceEncoding` to use. `.percentEscaped` by default.
+  - allowedCharacters:​ The `CharacterSet` of allowed (non-escaped) characters. `.afURLQueryAllowed` by default.
 
 ## Properties
 
-## alphabetizeKeyValuePairs
+### `alphabetizeKeyValuePairs`
 
 Whether or not to sort the encoded key value pairs.
 
 ``` swift
-let alphabetizeKeyValuePairs: Bool
+let alphabetizeKeyValuePairs:​ Bool
 ```
 
-> Note: This setting ensures a consistent ordering for all encodings of the same parameters. When set to `false`, encoded `Dictionary` values may have a different encoded order each time they're encoded due to ` Dictionary`'s random storage order, but `Encodable` types will maintain their encoded order.
+> 
 
-## arrayEncoding
+### `arrayEncoding`
 
 The `ArrayEncoding` to use.
 
 ``` swift
-let arrayEncoding: ArrayEncoding
+let arrayEncoding:​ ArrayEncoding
 ```
 
-## boolEncoding
+### `boolEncoding`
 
 The `BoolEncoding` to use.
 
 ``` swift
-let boolEncoding: BoolEncoding
+let boolEncoding:​ BoolEncoding
 ```
 
-## dataEncoding
+### `dataEncoding`
 
 THe `DataEncoding` to use.
 
 ``` swift
-let dataEncoding: DataEncoding
+let dataEncoding:​ DataEncoding
 ```
 
-## dateEncoding
+### `dateEncoding`
 
 The `DateEncoding` to use.
 
 ``` swift
-let dateEncoding: DateEncoding
+let dateEncoding:​ DateEncoding
 ```
 
-## keyEncoding
+### `keyEncoding`
 
 The `KeyEncoding` to use.
 
 ``` swift
-let keyEncoding: KeyEncoding
+let keyEncoding:​ KeyEncoding
 ```
 
-## spaceEncoding
+### `spaceEncoding`
 
 The `SpaceEncoding` to use.
 
 ``` swift
-let spaceEncoding: SpaceEncoding
+let spaceEncoding:​ SpaceEncoding
 ```
 
-## allowedCharacters
+### `allowedCharacters`
 
 The `CharacterSet` of allowed (non-escaped) characters.
 
 ``` swift
-var allowedCharacters: CharacterSet
+var allowedCharacters:​ CharacterSet
 ```
 
 ## Methods
 
-## encode(\_:)
+### `encode(_:​)`
 
 Encodes the `value` as a URL form encoded `String`.
 
 ``` swift
-public func encode(_ value: Encodable) throws  -> String
+public func encode(_ value:​ Encodable) throws -> String
 ```
 
-  - Parameter value: The `Encodable` value.\`
+#### Parameters
 
-### Throws
+  - value:​ The `Encodable` value.\`
+
+#### Throws
 
 An `Error` or `EncodingError` instance if encoding fails.
 
-### Returns
+#### Returns
 
 The encoded `String`.
 
-## encode(\_:)
+### `encode(_:​)`
 
 Encodes the value as `Data`. This is performed by first creating an encoded `String` and then returning the
 `.utf8` data.
 
 ``` swift
-public func encode(_ value: Encodable) throws  -> Data
+public func encode(_ value:​ Encodable) throws -> Data
 ```
 
-  - Parameter value: The `Encodable` value.
+#### Parameters
 
-### Throws
+  - value:​ The `Encodable` value.
+
+#### Throws
 
 An `Error` or `EncodingError` instance if encoding fails.
 
-### Returns
+#### Returns
 
 The encoded `Data`.

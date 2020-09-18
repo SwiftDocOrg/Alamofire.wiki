@@ -1,9 +1,7 @@
 # NetworkReachabilityManager
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 The `NetworkReachabilityManager` class listens for reachability changes of hosts and addresses for both cellular and
@@ -18,67 +16,53 @@ network requests when a connection is established. It should not be used to prev
 request, as it's possible that an initial request may be required to establish reachability.
 
 </dd>
-
 </dl>
-
-## Nested Types
-
-  - [NetworkReachabilityManager.NetworkReachabilityStatus](NetworkReachabilityManager_NetworkReachabilityStatus)
-  - [NetworkReachabilityManager.MutableState](NetworkReachabilityManager_MutableState)
 
 ## Nested Type Aliases
 
-## Listener
+### `Listener`
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
-A closure executed when the network reachability status changes. The closure takes a single argument: the
+A closure executed when the network reachability status changes. The closure takes a single argument:​ the
 network reachability status.
 
 ``` swift
-Typealias(context: Optional("NetworkReachabilityManager"), attributes: [], modifiers: [public], keyword: "typealias", name: "Listener", initializedType: Optional("(NetworkReachabilityStatus) -> Void"), genericParameters: [], genericRequirements: [])
+public typealias Listener = (NetworkReachabilityStatus) -> Void
 ```
 
 </dd>
-
 </dl>
 
 ## Initializers
 
-## init?(host:)
+### `init?(host:​)`
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 Creates an instance with the specified host.
 
 ``` swift
-public convenience init?(host: String)
+public convenience init?(host:​ String)
 ```
 
-> Note: The `host` value must *not* contain a scheme, just the hostname.
+> 
 
-### Parameters
+#### Parameters
 
-  - host: Host used to evaluate network reachability. Must *not* include the scheme (e.g. `https`).
+  - host:​ Host used to evaluate network reachability. Must *not* include the scheme (e.g. `https`).
 
 </dd>
-
 </dl>
 
-## init?()
+### `init?()`
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 Creates an instance that monitors the address 0.0.0.0.
@@ -91,176 +75,149 @@ Reachability treats the 0.0.0.0 address as a special token that causes it to mon
 status of the device, both IPv4 and IPv6.
 
 </dd>
-
 </dl>
 
 ## Properties
 
-## \`default\`
+### `` `default` ``
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 Default `NetworkReachabilityManager` for the zero address and a `listenerQueue` of `.main`.
 
 ``` swift
-let `default` = NetworkReachabilityManager()
+let `default`
 ```
 
 </dd>
-
 </dl>
 
-## isReachable
+### `isReachable`
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 Whether the network is currently reachable.
 
 ``` swift
-var isReachable: Bool
+var isReachable:​ Bool
 ```
 
 </dd>
-
 </dl>
 
-## isReachableOnCellular
+### `isReachableOnCellular`
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 Whether the network is currently reachable over the cellular interface.
 
 ``` swift
-var isReachableOnCellular: Bool
+var isReachableOnCellular:​ Bool
 ```
 
-> Note: Using this property to decide whether to make a high or low bandwidth request is not recommended. Instead, set the `allowsCellularAccess` on any `URLRequest`s being issued.
+> 
 
 </dd>
-
 </dl>
 
-## isReachableOnEthernetOrWiFi
+### `isReachableOnEthernetOrWiFi`
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 Whether the network is currently reachable over Ethernet or WiFi interface.
 
 ``` swift
-var isReachableOnEthernetOrWiFi: Bool
+var isReachableOnEthernetOrWiFi:​ Bool
 ```
 
 </dd>
-
 </dl>
 
-## reachabilityQueue
+### `reachabilityQueue`
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 `DispatchQueue` on which reachability will update.
 
 ``` swift
-let reachabilityQueue = DispatchQueue(label: "org.alamofire.reachabilityQueue")
+let reachabilityQueue
 ```
 
 </dd>
-
 </dl>
 
-## flags
+### `flags`
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 Flags of the current reachability type, if any.
 
 ``` swift
-var flags: SCNetworkReachabilityFlags?
+var flags:​ SCNetworkReachabilityFlags?
 ```
 
 </dd>
-
 </dl>
 
-## status
+### `status`
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 The current network reachability status.
 
 ``` swift
-var status: NetworkReachabilityStatus
+var status:​ NetworkReachabilityStatus
 ```
 
 </dd>
-
 </dl>
 
 ## Methods
 
-## startListening(onQueue:onUpdatePerforming:)
+### `startListening(onQueue:​onUpdatePerforming:​)`
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 Starts listening for changes in network reachability status.
 
 ``` swift
-@discardableResult open func startListening(onQueue queue: DispatchQueue = .main, onUpdatePerforming listener: @escaping Listener) -> Bool
+@discardableResult open func startListening(onQueue queue:​ DispatchQueue = .main, onUpdatePerforming listener:​ @escaping Listener) -> Bool
 ```
 
-> Note: Stops and removes any existing listener.
+> 
 
-### Parameters
+#### Parameters
 
-  - queue: `DispatchQueue` on which to call the `listener` closure. `.main` by default.
-  - listener: `Listener` closure called when reachability changes.
+  - queue:​ `DispatchQueue` on which to call the `listener` closure. `.main` by default.
+  - listener:​ `Listener` closure called when reachability changes.
 
-### Returns
+#### Returns
 
 `true` if listening was started successfully, `false` otherwise.
 
 </dd>
-
 </dl>
 
-## stopListening()
+### `stopListening()`
 
 <dl>
-
-<dt><code>if("!(os(watchOS) || os(Linux))")</code></dt>
-
+<dt><code>!(os(watchOS) || os(Linux))</code></dt>
 <dd>
 
 Stops listening for changes in network reachability status.
@@ -270,5 +227,4 @@ open func stopListening()
 ```
 
 </dd>
-
 </dl>

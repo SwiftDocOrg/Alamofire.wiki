@@ -6,11 +6,13 @@ An order-preserving and case-insensitive representation of HTTP headers.
 public struct HTTPHeaders
 ```
 
-`ExpressibleByArrayLiteral`, `Collection`, `ExpressibleByDictionaryLiteral`, `Sequence`, `CustomStringConvertible`
+## Inheritance
+
+`Collection`, `CustomStringConvertible`, `ExpressibleByArrayLiteral`, `ExpressibleByDictionaryLiteral`, `Sequence`
 
 ## Initializers
 
-## init()
+### `init()`
 
 Creates an empty instance.
 
@@ -18,136 +20,142 @@ Creates an empty instance.
 public init()
 ```
 
-## init(\_:)
+### `init(_:​)`
 
 Creates an instance from an array of `HTTPHeader`s. Duplicate case-insensitive names are collapsed into the last
 name and value encountered.
 
 ``` swift
-public init(_ headers: [HTTPHeader])
+public init(_ headers:​ [HTTPHeader])
 ```
 
-## init(\_:)
+### `init(_:​)`
 
-Creates an instance from a `[String: String]`. Duplicate case-insensitive names are collapsed into the last name
+Creates an instance from a `[String:​ String]`. Duplicate case-insensitive names are collapsed into the last name
 and value encountered.
 
 ``` swift
-public init(_ dictionary: [String: String])
+public init(_ dictionary:​ [String:​ String])
 ```
 
-## init(arrayLiteral:)
+### `init(dictionaryLiteral:​)`
 
 ``` swift
-public init(arrayLiteral elements: HTTPHeader)
+public init(dictionaryLiteral elements:​ (String, String))
 ```
 
-## init(dictionaryLiteral:)
+### `init(arrayLiteral:​)`
 
 ``` swift
-public init(dictionaryLiteral elements: (String, String))
+public init(arrayLiteral elements:​ HTTPHeader)
 ```
 
 ## Properties
 
-## dictionary
+### `dictionary`
 
 The dictionary representation of all headers.
 
 ``` swift
-var dictionary: [String: String]
+var dictionary:​ [String:​ String]
 ```
 
 This representation does not preserve the current order of the instance.
 
-## startIndex
+### `startIndex`
 
 ``` swift
-var startIndex: Int
+var startIndex:​ Int
 ```
 
-## endIndex
+### `endIndex`
 
 ``` swift
-var endIndex: Int
+var endIndex:​ Int
 ```
 
-## description
+### `description`
 
 ``` swift
-var description: String
+var description:​ String
 ```
 
-## \`default\`
+### `` `default` ``
 
 The default set of `HTTPHeaders` used by Alamofire. Includes `Accept-Encoding`, `Accept-Language`, and
 `User-Agent`.
 
 ``` swift
-let `default`: HTTPHeaders = [.defaultAcceptEncoding,
+let `default`:​ HTTPHeaders = [.defaultAcceptEncoding,
                                          .defaultAcceptLanguage,
                                          .defaultUserAgent]
 ```
 
 ## Methods
 
-## add(name:value:)
+### `add(name:​value:​)`
 
 Case-insensitively updates or appends an `HTTPHeader` into the instance using the provided `name` and `value`.
 
 ``` swift
-public mutating func add(name: String, value: String)
+public mutating func add(name:​ String, value:​ String)
 ```
 
-### Parameters
+#### Parameters
 
-  - name: The `HTTPHeader` name.
-  - value: The \`HTTPHeader value.
+  - name:​ The `HTTPHeader` name.
+  - value:​ The \`HTTPHeader value.
 
-## add(\_:)
+### `add(_:​)`
 
 Case-insensitively updates or appends the provided `HTTPHeader` into the instance.
 
 ``` swift
-public mutating func add(_ header: HTTPHeader)
+public mutating func add(_ header:​ HTTPHeader)
 ```
 
-  - Parameter header: The `HTTPHeader` to update or append.
+#### Parameters
 
-## update(name:value:)
+  - header:​ The `HTTPHeader` to update or append.
+
+### `update(name:​value:​)`
 
 Case-insensitively updates or appends an `HTTPHeader` into the instance using the provided `name` and `value`.
 
 ``` swift
-public mutating func update(name: String, value: String)
+public mutating func update(name:​ String, value:​ String)
 ```
 
-### Parameters
+#### Parameters
 
-  - name: The `HTTPHeader` name.
-  - value: The \`HTTPHeader value.
+  - name:​ The `HTTPHeader` name.
+  - value:​ The \`HTTPHeader value.
 
-## update(\_:)
+### `update(_:​)`
 
 Case-insensitively updates or appends the provided `HTTPHeader` into the instance.
 
 ``` swift
-public mutating func update(_ header: HTTPHeader)
+public mutating func update(_ header:​ HTTPHeader)
 ```
 
-  - Parameter header: The `HTTPHeader` to update or append.
+#### Parameters
 
-## remove(name:)
+  - header:​ The `HTTPHeader` to update or append.
+
+### `remove(name:​)`
 
 Case-insensitively removes an `HTTPHeader`, if it exists, from the instance.
 
 ``` swift
-public mutating func remove(name: String)
+public mutating func remove(name:​ String)
 ```
 
-  - Parameter name: The name of the `HTTPHeader` to remove.
+#### Parameters
 
-## sort()
+  - name:​ The name of the `HTTPHeader` to remove.
+
+### `sort()`
 
 Sort the current instance by header name.
 
@@ -155,7 +163,7 @@ Sort the current instance by header name.
 public mutating func sort()
 ```
 
-## sorted()
+### `sorted()`
 
 Returns an instance sorted by header name.
 
@@ -163,32 +171,34 @@ Returns an instance sorted by header name.
 public func sorted() -> HTTPHeaders
 ```
 
-### Returns
+#### Returns
 
 A copy of the current instance sorted by name.
 
-## value(for:)
+### `value(for:​)`
 
 Case-insensitively find a header's value by name.
 
 ``` swift
-public func value(for name: String) -> String?
+public func value(for name:​ String) -> String?
 ```
 
-  - Parameter name: The name of the header to search for, case-insensitively.
+#### Parameters
 
-### Returns
+  - name:​ The name of the header to search for, case-insensitively.
+
+#### Returns
 
 The value of header, if it exists.
 
-## index(after:)
-
-``` swift
-public func index(after i: Int) -> Int
-```
-
-## makeIterator()
+### `makeIterator()`
 
 ``` swift
 public func makeIterator() -> IndexingIterator<[HTTPHeader]>
+```
+
+### `index(after:​)`
+
+``` swift
+public func index(after i:​ Int) -> Int
 ```

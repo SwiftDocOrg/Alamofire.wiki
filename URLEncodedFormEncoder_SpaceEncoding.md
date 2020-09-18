@@ -8,7 +8,7 @@ public enum SpaceEncoding
 
 ## Enumeration Cases
 
-## percentEscaped
+### `percentEscaped`
 
 Encodes spaces according to normal percent escaping rules (%20).
 
@@ -16,7 +16,7 @@ Encodes spaces according to normal percent escaping rules (%20).
 case percentEscaped
 ```
 
-## plusReplaced
+### `plusReplaced`
 
 Encodes spaces as `+`,
 

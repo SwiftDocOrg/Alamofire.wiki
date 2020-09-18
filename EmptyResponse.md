@@ -6,11 +6,7 @@ Protocol representing an empty response. Use `T.emptyValue()` to get an instance
 public protocol EmptyResponse
 ```
 
-## Conforming Types
-
-\[\`Empty\`\](Empty)
-
-## Required Methods
+## Requirements
 
 ## emptyValue()
 

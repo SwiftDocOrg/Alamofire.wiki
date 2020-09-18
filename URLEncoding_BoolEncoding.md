@@ -8,7 +8,7 @@ public enum BoolEncoding
 
 ## Enumeration Cases
 
-## numeric
+### `numeric`
 
 Encode `true` as `1` and `false` as `0`. This is the default behavior.
 
@@ -16,7 +16,7 @@ Encode `true` as `1` and `false` as `0`. This is the default behavior.
 case numeric
 ```
 
-## literal
+### `literal`
 
 Encode `true` and `false` as string literals.
 

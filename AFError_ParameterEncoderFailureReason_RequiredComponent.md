@@ -8,7 +8,7 @@ public enum RequiredComponent
 
 ## Enumeration Cases
 
-## url
+### `url`
 
 The `URL` was missing or unable to be extracted from the passed `URLRequest` or during encoding.
 
@@ -16,10 +16,10 @@ The `URL` was missing or unable to be extracted from the passed `URLRequest` or 
 case url
 ```
 
-## httpMethod
+### `httpMethod`
 
 The `HTTPMethod` could not be extracted from the passed `URLRequest`.
 
 ``` swift
-case httpMethod(rawValue: String)
+case httpMethod(rawValue:​ String)
 ```

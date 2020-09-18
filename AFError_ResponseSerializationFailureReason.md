@@ -8,7 +8,7 @@ public enum ResponseSerializationFailureReason
 
 ## Enumeration Cases
 
-## inputDataNilOrZeroLength
+### `inputDataNilOrZeroLength`
 
 The server response contained no data or the data was zero length.
 
@@ -16,7 +16,7 @@ The server response contained no data or the data was zero length.
 case inputDataNilOrZeroLength
 ```
 
-## inputFileNil
+### `inputFileNil`
 
 The file containing the server response did not exist.
 
@@ -24,50 +24,50 @@ The file containing the server response did not exist.
 case inputFileNil
 ```
 
-## inputFileReadFailed
+### `inputFileReadFailed`
 
 The file containing the server response could not be read from the associated `URL`.
 
 ``` swift
-case inputFileReadFailed(at: URL)
+case inputFileReadFailed(at:​ URL)
 ```
 
-## stringSerializationFailed
+### `stringSerializationFailed`
 
 String serialization failed using the provided `String.Encoding`.
 
 ``` swift
-case stringSerializationFailed(encoding: String.Encoding)
+case stringSerializationFailed(encoding:​ String.Encoding)
 ```
 
-## jsonSerializationFailed
+### `jsonSerializationFailed`
 
 JSON serialization failed with an underlying system error.
 
 ``` swift
-case jsonSerializationFailed(error: Error)
+case jsonSerializationFailed(error:​ Error)
 ```
 
-## decodingFailed
+### `decodingFailed`
 
 A `DataDecoder` failed to decode the response due to the associated `Error`.
 
 ``` swift
-case decodingFailed(error: Error)
+case decodingFailed(error:​ Error)
 ```
 
-## customSerializationFailed
+### `customSerializationFailed`
 
 A custom response serializer failed due to the associated `Error`.
 
 ``` swift
-case customSerializationFailed(error: Error)
+case customSerializationFailed(error:​ Error)
 ```
 
-## invalidEmptyResponse
+### `invalidEmptyResponse`
 
 Generic serialization failed for an empty response that wasn't type `Empty` but instead the associated type.
 
 ``` swift
-case invalidEmptyResponse(type: String)
+case invalidEmptyResponse(type:​ String)
 ```

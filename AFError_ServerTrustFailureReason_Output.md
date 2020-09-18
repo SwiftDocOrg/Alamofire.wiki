@@ -8,34 +8,34 @@ public struct Output
 
 ## Properties
 
-## host
+### `host`
 
 The host for which the evaluation was performed.
 
 ``` swift
-let host: String
+let host:​ String
 ```
 
-## trust
+### `trust`
 
 The `SecTrust` value which was evaluated.
 
 ``` swift
-let trust: SecTrust
+let trust:​ SecTrust
 ```
 
-## status
+### `status`
 
 The `OSStatus` of evaluation operation.
 
 ``` swift
-let status: OSStatus
+let status:​ OSStatus
 ```
 
-## result
+### `result`
 
 The result of the evaluation operation.
 
 ``` swift
-let result: SecTrustResultType
+let result:​ SecTrustResultType
 ```

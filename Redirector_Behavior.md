@@ -8,7 +8,7 @@ public enum Behavior
 
 ## Enumeration Cases
 
-## follow
+### `follow`
 
 Follow the redirect as defined in the response.
 
@@ -16,7 +16,7 @@ Follow the redirect as defined in the response.
 case follow
 ```
 
-## doNotFollow
+### `doNotFollow`
 
 Do not follow the redirect defined in the response.
 
@@ -24,10 +24,10 @@ Do not follow the redirect defined in the response.
 case doNotFollow
 ```
 
-## modify
+### `modify`
 
 Modify the redirect request defined in the response.
 
 ``` swift
-case modify(: (URLSessionTask, URLRequest, HTTPURLResponse) -> URLRequest?)
+case modify(:​ (URLSessionTask, URLRequest, HTTPURLResponse) -> URLRequest?)
 ```

@@ -7,376 +7,372 @@ handling.
 public class Request
 ```
 
-`Hashable`, `Equatable`, `CustomStringConvertible`
+## Inheritance
 
-## Nested Types
-
-  - [Request.State](Request_State)
-  - [Request.MutableState](Request_MutableState)
-  - Request.MIMEType
+`CustomStringConvertible`, `Equatable`, `Hashable`
 
 ## Nested Type Aliases
 
-## ProgressHandler
+### `ProgressHandler`
 
 Closure type executed when monitoring the upload or download progress of a request.
 
 ``` swift
-Typealias(context: Optional("Request"), attributes: [], modifiers: [public], keyword: "typealias", name: "ProgressHandler", initializedType: Optional("(Progress) -> Void"), genericParameters: [], genericRequirements: [])
+public typealias ProgressHandler = (Progress) -> Void
 ```
 
-## ValidationResult
+### `ValidationResult`
 
 Used to represent whether a validation succeeded or failed.
 
 ``` swift
-Typealias(context: Optional("Request"), attributes: [], modifiers: [public], keyword: "typealias", name: "ValidationResult", initializedType: Optional("Result<Void, Error>"), genericParameters: [], genericRequirements: [])
+public typealias ValidationResult = Result<Void, Error>
 ```
 
 ## Properties
 
-## id
+### `didResumeNotification`
+
+Posted when a `Request` is resumed. The `Notification` contains the resumed `Request`.
+
+``` swift
+let didResumeNotification
+```
+
+### `didSuspendNotification`
+
+Posted when a `Request` is suspended. The `Notification` contains the suspended `Request`.
+
+``` swift
+let didSuspendNotification
+```
+
+### `didCancelNotification`
+
+Posted when a `Request` is cancelled. The `Notification` contains the cancelled `Request`.
+
+``` swift
+let didCancelNotification
+```
+
+### `didFinishNotification`
+
+Posted when a `Request` is finished. The `Notification` contains the completed `Request`.
+
+``` swift
+let didFinishNotification
+```
+
+### `didResumeTaskNotification`
+
+Posted when a `URLSessionTask` is resumed. The `Notification` contains the `Request` associated with the `URLSessionTask`.
+
+``` swift
+let didResumeTaskNotification
+```
+
+### `didSuspendTaskNotification`
+
+Posted when a `URLSessionTask` is suspended. The `Notification` contains the `Request` associated with the `URLSessionTask`.
+
+``` swift
+let didSuspendTaskNotification
+```
+
+### `didCancelTaskNotification`
+
+Posted when a `URLSessionTask` is cancelled. The `Notification` contains the `Request` associated with the `URLSessionTask`.
+
+``` swift
+let didCancelTaskNotification
+```
+
+### `didCompleteTaskNotification`
+
+Posted when a `URLSessionTask` is completed. The `Notification` contains the `Request` associated with the `URLSessionTask`.
+
+``` swift
+let didCompleteTaskNotification
+```
+
+### `id`
 
 `UUID` providing a unique identifier for the `Request`, used in the `Hashable` and `Equatable` conformances.
 
 ``` swift
-let id: UUID
+let id:​ UUID
 ```
 
-## underlyingQueue
+### `underlyingQueue`
 
 The serial queue for all internal async actions.
 
 ``` swift
-let underlyingQueue: DispatchQueue
+let underlyingQueue:​ DispatchQueue
 ```
 
-## serializationQueue
+### `serializationQueue`
 
 The queue used for all serialization actions. By default it's a serial queue that targets `underlyingQueue`.
 
 ``` swift
-let serializationQueue: DispatchQueue
+let serializationQueue:​ DispatchQueue
 ```
 
-## eventMonitor
+### `eventMonitor`
 
 `EventMonitor` used for event callbacks.
 
 ``` swift
-let eventMonitor: EventMonitor?
+let eventMonitor:​ EventMonitor?
 ```
 
-## interceptor
+### `interceptor`
 
 The `Request`'s interceptor.
 
 ``` swift
-let interceptor: RequestInterceptor?
+let interceptor:​ RequestInterceptor?
 ```
 
-## delegate
+### `delegate`
 
 The `Request`'s delegate.
 
 ``` swift
-var delegate: RequestDelegate?
+var delegate:​ RequestDelegate?
 ```
 
-## state
+### `state`
 
 `State` of the `Request`.
 
 ``` swift
-var state: State
+var state:​ State
 ```
 
-## isInitialized
+### `isInitialized`
 
 Returns whether `state` is `.initialized`.
 
 ``` swift
-var isInitialized: Bool
+var isInitialized:​ Bool
 ```
 
-## isResumed
+### `isResumed`
 
 Returns whether `state is `.resumed\`.
 
 ``` swift
-var isResumed: Bool
+var isResumed:​ Bool
 ```
 
-## isSuspended
+### `isSuspended`
 
 Returns whether `state` is `.suspended`.
 
 ``` swift
-var isSuspended: Bool
+var isSuspended:​ Bool
 ```
 
-## isCancelled
+### `isCancelled`
 
 Returns whether `state` is `.cancelled`.
 
 ``` swift
-var isCancelled: Bool
+var isCancelled:​ Bool
 ```
 
-## isFinished
+### `isFinished`
 
 Returns whether `state` is `.finished`.
 
 ``` swift
-var isFinished: Bool
+var isFinished:​ Bool
 ```
 
-## uploadProgress
+### `uploadProgress`
 
 `Progress` of the upload of the body of the executed `URLRequest`. Reset to `0` if the `Request` is retried.
 
 ``` swift
-let uploadProgress = Progress(totalUnitCount: 0)
+let uploadProgress
 ```
 
-## downloadProgress
+### `downloadProgress`
 
 `Progress` of the download of any response data. Reset to `0` if the `Request` is retried.
 
 ``` swift
-let downloadProgress = Progress(totalUnitCount: 0)
+let downloadProgress
 ```
 
-## redirectHandler
+### `redirectHandler`
 
 `RedirectHandler` set on the instance.
 
 ``` swift
-var redirectHandler: RedirectHandler?
+var redirectHandler:​ RedirectHandler?
 ```
 
-## cachedResponseHandler
+### `cachedResponseHandler`
 
 `CachedResponseHandler` set on the instance.
 
 ``` swift
-var cachedResponseHandler: CachedResponseHandler?
+var cachedResponseHandler:​ CachedResponseHandler?
 ```
 
-## credential
+### `credential`
 
 `URLCredential` used for authentication challenges. Created by calling one of the `authenticate` methods.
 
 ``` swift
-var credential: URLCredential?
+var credential:​ URLCredential?
 ```
 
-## requests
+### `requests`
 
 All `URLRequests` created on behalf of the `Request`, including original and adapted requests.
 
 ``` swift
-var requests: [URLRequest]
+var requests:​ [URLRequest]
 ```
 
-## firstRequest
+### `firstRequest`
 
 First `URLRequest` created on behalf of the `Request`. May not be the first one actually executed.
 
 ``` swift
-var firstRequest: URLRequest?
+var firstRequest:​ URLRequest?
 ```
 
-## lastRequest
+### `lastRequest`
 
 Last `URLRequest` created on behalf of the `Request`.
 
 ``` swift
-var lastRequest: URLRequest?
+var lastRequest:​ URLRequest?
 ```
 
-## request
+### `request`
 
 Current `URLRequest` created on behalf of the `Request`.
 
 ``` swift
-var request: URLRequest?
+var request:​ URLRequest?
 ```
 
-## performedRequests
+### `performedRequests`
 
 `URLRequest`s from all of the `URLSessionTask`s executed on behalf of the `Request`. May be different from
 `requests` due to `URLSession` manipulation.
 
 ``` swift
-var performedRequests: [URLRequest]
+var performedRequests:​ [URLRequest]
 ```
 
-## response
+### `response`
 
 `HTTPURLResponse` received from the server, if any. If the `Request` was retried, this is the response of the
 last `URLSessionTask`.
 
 ``` swift
-var response: HTTPURLResponse?
+var response:​ HTTPURLResponse?
 ```
 
-## tasks
+### `tasks`
 
 All `URLSessionTask`s created on behalf of the `Request`.
 
 ``` swift
-var tasks: [URLSessionTask]
+var tasks:​ [URLSessionTask]
 ```
 
-## firstTask
+### `firstTask`
 
 First `URLSessionTask` created on behalf of the `Request`.
 
 ``` swift
-var firstTask: URLSessionTask?
+var firstTask:​ URLSessionTask?
 ```
 
-## lastTask
+### `lastTask`
 
 Last `URLSessionTask` crated on behalf of the `Request`.
 
 ``` swift
-var lastTask: URLSessionTask?
+var lastTask:​ URLSessionTask?
 ```
 
-## task
+### `task`
 
 Current `URLSessionTask` created on behalf of the `Request`.
 
 ``` swift
-var task: URLSessionTask?
+var task:​ URLSessionTask?
 ```
 
-## allMetrics
+### `allMetrics`
 
 All `URLSessionTaskMetrics` gathered on behalf of the `Request`. Should correspond to the `tasks` created.
 
 ``` swift
-var allMetrics: [URLSessionTaskMetrics]
+var allMetrics:​ [URLSessionTaskMetrics]
 ```
 
-## firstMetrics
+### `firstMetrics`
 
 First `URLSessionTaskMetrics` gathered on behalf of the `Request`.
 
 ``` swift
-var firstMetrics: URLSessionTaskMetrics?
+var firstMetrics:​ URLSessionTaskMetrics?
 ```
 
-## lastMetrics
+### `lastMetrics`
 
 Last `URLSessionTaskMetrics` gathered on behalf of the `Request`.
 
 ``` swift
-var lastMetrics: URLSessionTaskMetrics?
+var lastMetrics:​ URLSessionTaskMetrics?
 ```
 
-## metrics
+### `metrics`
 
 Current `URLSessionTaskMetrics` gathered on behalf of the `Request`.
 
 ``` swift
-var metrics: URLSessionTaskMetrics?
+var metrics:​ URLSessionTaskMetrics?
 ```
 
-## retryCount
+### `retryCount`
 
 Number of times the `Request` has been retried.
 
 ``` swift
-var retryCount: Int
+var retryCount:​ Int
 ```
 
-## error
+### `error`
 
 `Error` returned from Alamofire internally, from the network request directly, or any validators executed.
 
 ``` swift
-var error: AFError?
+var error:​ AFError?
 ```
 
-## description
+### `description`
 
 A textual representation of this instance, including the `HTTPMethod` and `URL` if the `URLRequest` has been
 created, as well as the response status code, if a response has been received.
 
 ``` swift
-var description: String
-```
-
-## didResumeNotification
-
-Posted when a `Request` is resumed. The `Notification` contains the resumed `Request`.
-
-``` swift
-let didResumeNotification = Notification.Name(rawValue: "org.alamofire.notification.name.request.didResume")
-```
-
-## didSuspendNotification
-
-Posted when a `Request` is suspended. The `Notification` contains the suspended `Request`.
-
-``` swift
-let didSuspendNotification = Notification.Name(rawValue: "org.alamofire.notification.name.request.didSuspend")
-```
-
-## didCancelNotification
-
-Posted when a `Request` is cancelled. The `Notification` contains the cancelled `Request`.
-
-``` swift
-let didCancelNotification = Notification.Name(rawValue: "org.alamofire.notification.name.request.didCancel")
-```
-
-## didFinishNotification
-
-Posted when a `Request` is finished. The `Notification` contains the completed `Request`.
-
-``` swift
-let didFinishNotification = Notification.Name(rawValue: "org.alamofire.notification.name.request.didFinish")
-```
-
-## didResumeTaskNotification
-
-Posted when a `URLSessionTask` is resumed. The `Notification` contains the `Request` associated with the `URLSessionTask`.
-
-``` swift
-let didResumeTaskNotification = Notification.Name(rawValue: "org.alamofire.notification.name.request.didResumeTask")
-```
-
-## didSuspendTaskNotification
-
-Posted when a `URLSessionTask` is suspended. The `Notification` contains the `Request` associated with the `URLSessionTask`.
-
-``` swift
-let didSuspendTaskNotification = Notification.Name(rawValue: "org.alamofire.notification.name.request.didSuspendTask")
-```
-
-## didCancelTaskNotification
-
-Posted when a `URLSessionTask` is cancelled. The `Notification` contains the `Request` associated with the `URLSessionTask`.
-
-``` swift
-let didCancelTaskNotification = Notification.Name(rawValue: "org.alamofire.notification.name.request.didCancelTask")
-```
-
-## didCompleteTaskNotification
-
-Posted when a `URLSessionTask` is completed. The `Notification` contains the `Request` associated with the `URLSessionTask`.
-
-``` swift
-let didCompleteTaskNotification = Notification.Name(rawValue: "org.alamofire.notification.name.request.didCompleteTask")
+var description:​ String
 ```
 
 ## Methods
 
-## cancel()
+### `cancel()`
 
 Cancels the instance. Once cancelled, a `Request` can no longer be resumed or suspended.
 
@@ -384,11 +380,11 @@ Cancels the instance. Once cancelled, a `Request` can no longer be resumed or su
 @discardableResult public func cancel() -> Self
 ```
 
-### Returns
+#### Returns
 
 The instance.
 
-## suspend()
+### `suspend()`
 
 Suspends the instance.
 
@@ -396,11 +392,11 @@ Suspends the instance.
 @discardableResult public func suspend() -> Self
 ```
 
-### Returns
+#### Returns
 
 The instance.
 
-## resume()
+### `resume()`
 
 Resumes the instance.
 
@@ -408,129 +404,149 @@ Resumes the instance.
 @discardableResult public func resume() -> Self
 ```
 
-### Returns
+#### Returns
 
 The instance.
 
-## authenticate(username:password:persistence:)
+### `authenticate(username:​password:​persistence:​)`
 
 Associates a credential using the provided values with the instance.
 
 ``` swift
-@discardableResult public func authenticate(username: String, password: String, persistence: URLCredential.Persistence = .forSession) -> Self
+@discardableResult public func authenticate(username:​ String, password:​ String, persistence:​ URLCredential.Persistence = .forSession) -> Self
 ```
 
-### Parameters
+#### Parameters
 
-  - username: The username.
-  - password: The password.
-  - persistence: The `URLCredential.Persistence` for the created `URLCredential`. `.forSession` by default.
+  - username:​ The username.
+  - password:​ The password.
+  - persistence:​ The `URLCredential.Persistence` for the created `URLCredential`. `.forSession` by default.
 
-### Returns
+#### Returns
 
 The instance.
 
-## authenticate(with:)
+### `authenticate(with:​)`
 
 Associates the provided credential with the instance.
 
 ``` swift
-@discardableResult public func authenticate(with credential: URLCredential) -> Self
+@discardableResult public func authenticate(with credential:​ URLCredential) -> Self
 ```
 
-  - Parameter credential: The `URLCredential`.
+#### Parameters
 
-### Returns
+  - credential:​ The `URLCredential`.
+
+#### Returns
 
 The instance.
 
-## downloadProgress(queue:closure:)
+### `downloadProgress(queue:​closure:​)`
 
 Sets a closure to be called periodically during the lifecycle of the instance as data is read from the server.
 
 ``` swift
-@discardableResult public func downloadProgress(queue: DispatchQueue = .main, closure: @escaping ProgressHandler) -> Self
+@discardableResult public func downloadProgress(queue:​ DispatchQueue = .main, closure:​ @escaping ProgressHandler) -> Self
 ```
 
-> Note: Only the last closure provided is used.
+> 
 
-### Parameters
+#### Parameters
 
-  - queue: The `DispatchQueue` to execute the closure on. `.main` by default.
-  - closure: The closure to be executed periodically as data is read from the server.
+  - queue:​ The `DispatchQueue` to execute the closure on. `.main` by default.
+  - closure:​ The closure to be executed periodically as data is read from the server.
 
-### Returns
+#### Returns
 
 The instance.
 
-## uploadProgress(queue:closure:)
+### `uploadProgress(queue:​closure:​)`
 
 Sets a closure to be called periodically during the lifecycle of the instance as data is sent to the server.
 
 ``` swift
-@discardableResult public func uploadProgress(queue: DispatchQueue = .main, closure: @escaping ProgressHandler) -> Self
+@discardableResult public func uploadProgress(queue:​ DispatchQueue = .main, closure:​ @escaping ProgressHandler) -> Self
 ```
 
-> Note: Only the last closure provided is used.
+> 
 
-### Parameters
+#### Parameters
 
-  - queue: The `DispatchQueue` to execute the closure on. `.main` by default.
-  - closure: The closure to be executed periodically as data is sent to the server.
+  - queue:​ The `DispatchQueue` to execute the closure on. `.main` by default.
+  - closure:​ The closure to be executed periodically as data is sent to the server.
 
-### Returns
+#### Returns
 
 The instance.
 
-## redirect(using:)
+### `redirect(using:​)`
 
 Sets the redirect handler for the instance which will be used if a redirect response is encountered.
 
 ``` swift
-@discardableResult public func redirect(using handler: RedirectHandler) -> Self
+@discardableResult public func redirect(using handler:​ RedirectHandler) -> Self
 ```
 
-> Note: Attempting to set the redirect handler more than once is a logic error and will crash.
+> 
 
-  - Parameter handler: The `RedirectHandler`.
+#### Parameters
 
-### Returns
+  - handler:​ The `RedirectHandler`.
+
+#### Returns
 
 The instance.
 
-## cacheResponse(using:)
+### `cacheResponse(using:​)`
 
 Sets the cached response handler for the `Request` which will be used when attempting to cache a response.
 
 ``` swift
-@discardableResult public func cacheResponse(using handler: CachedResponseHandler) -> Self
+@discardableResult public func cacheResponse(using handler:​ CachedResponseHandler) -> Self
 ```
 
-> Note: Attempting to set the cache handler more than once is a logic error and will crash.
+> 
 
-  - Parameter handler: The `CachedResponseHandler`.
+#### Parameters
 
-### Returns
+  - handler:​ The `CachedResponseHandler`.
+
+#### Returns
 
 The instance.
 
-## cURLDescription(calling:)
+### `cURLDescription(calling:​)`
 
 Sets a handler to be called when the cURL description of the request is available.
 
 ``` swift
-@discardableResult public func cURLDescription(calling handler: @escaping (String) -> Void) -> Self
+@discardableResult public func cURLDescription(calling handler:​ @escaping (String) -> Void) -> Self
 ```
 
-> Note: When waiting for a `Request`'s `URLRequest` to be created, only the last `handler` will be called.
+> 
 
-  - Parameter handler: Closure to be called when the cURL description is available.
+#### Parameters
 
-### Returns
+  - handler:​ Closure to be called when the cURL description is available.
+
+#### Returns
 
 The instance.
 
-## cURLDescription()
+### `==(lhs:​rhs:​)`
+
+``` swift
+public static func ==(lhs:​ Request, rhs:​ Request) -> Bool
+```
+
+### `hash(into:​)`
+
+``` swift
+public func hash(into hasher:​ inout Hasher)
+```
+
+### `cURLDescription()`
 
 cURL representation of the instance.
 
@@ -538,18 +554,6 @@ cURL representation of the instance.
 public func cURLDescription() -> String
 ```
 
-### Returns
+#### Returns
 
 The cURL equivalent of the instance.
-
-## hash(into:)
-
-``` swift
-public func hash(into hasher: inout Hasher)
-```
-
-## \==(lhs:rhs:)
-
-``` swift
-public static func ==(lhs: Request, rhs: Request) -> Bool
-```

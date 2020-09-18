@@ -8,7 +8,7 @@ public enum DataEncoding
 
 ## Enumeration Cases
 
-## deferredToData
+### `deferredToData`
 
 Defers encoding to the `Data` type.
 
@@ -16,7 +16,7 @@ Defers encoding to the `Data` type.
 case deferredToData
 ```
 
-## base64
+### `base64`
 
 Encodes `Data` as a Base64-encoded string. This is the default encoding.
 
@@ -24,10 +24,10 @@ Encodes `Data` as a Base64-encoded string. This is the default encoding.
 case base64
 ```
 
-## custom
+### `custom`
 
 Encode the `Data` as a custom value encoded by the given closure.
 
 ``` swift
-case custom(: (Data) throws -> String)
+case custom(:​ (Data) throws -> String)
 ```

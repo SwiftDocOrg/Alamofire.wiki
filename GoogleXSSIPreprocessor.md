@@ -3,14 +3,16 @@
 `DataPreprocessor` that trims Google's typical `)]}',\n` XSSI JSON header.
 
 ``` swift
-public struct GoogleXSSIPreprocessor: DataPreprocessor
+public struct GoogleXSSIPreprocessor:​ DataPreprocessor
 ```
 
-[`DataPreprocessor`](DataPreprocessor)
+## Inheritance
+
+[`DataPreprocessor`](./DataPreprocessor)
 
 ## Initializers
 
-## init()
+### `init()`
 
 ``` swift
 public init()
@@ -18,8 +20,8 @@ public init()
 
 ## Methods
 
-## preprocess(\_:)
+### `preprocess(_:​)`
 
 ``` swift
-public func preprocess(_ data: Data) throws  -> Data
+public func preprocess(_ data:​ Data) throws -> Data
 ```

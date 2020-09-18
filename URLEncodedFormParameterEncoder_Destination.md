@@ -8,7 +8,7 @@ public enum Destination
 
 ## Enumeration Cases
 
-## methodDependent
+### `methodDependent`
 
 Applies the encoded query string to any existing query string for `.get`, `.head`, and `.delete` request.
 Sets it to the `httpBody` for all other methods.
@@ -17,7 +17,7 @@ Sets it to the `httpBody` for all other methods.
 case methodDependent
 ```
 
-## queryString
+### `queryString`
 
 Applies the encoded query string to any existing query string from the `URLRequest`.
 
@@ -25,7 +25,7 @@ Applies the encoded query string to any existing query string from the `URLReque
 case queryString
 ```
 
-## httpBody
+### `httpBody`
 
 Applies the encoded query string to the `httpBody` of the `URLRequest`.
 

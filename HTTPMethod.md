@@ -1,100 +1,102 @@
 # HTTPMethod
 
 Type representing HTTP methods. Raw `String` value is stored and compared case-sensitively, so
-`HTTPMethod.get != HTTPMethod(rawValue: "get")`.
+`HTTPMethod.get != HTTPMethod(rawValue:​ "get")`.
 
 ``` swift
-public struct HTTPMethod: RawRepresentable, Equatable, Hashable
+public struct HTTPMethod:​ RawRepresentable, Equatable, Hashable
 ```
 
-See https://tools.ietf.org/html/rfc7231\#section-4.3
+See https:​//tools.ietf.org/html/rfc7231\#section-4.3
 
-`RawRepresentable`, `Equatable`, `Hashable`
+## Inheritance
+
+`Equatable`, `Hashable`, `RawRepresentable`
 
 ## Initializers
 
-## init(rawValue:)
+### `init(rawValue:​)`
 
 ``` swift
-public init(rawValue: String)
+public init(rawValue:​ String)
 ```
 
 ## Properties
 
-## connect
+### `connect`
 
 `CONNECT` method.
 
 ``` swift
-let connect = HTTPMethod(rawValue: "CONNECT")
+let connect
 ```
 
-## delete
+### `delete`
 
 `DELETE` method.
 
 ``` swift
-let delete = HTTPMethod(rawValue: "DELETE")
+let delete
 ```
 
-## get
+### `get`
 
 `GET` method.
 
 ``` swift
-let get = HTTPMethod(rawValue: "GET")
+let get
 ```
 
-## head
+### `head`
 
 `HEAD` method.
 
 ``` swift
-let head = HTTPMethod(rawValue: "HEAD")
+let head
 ```
 
-## options
+### `options`
 
 `OPTIONS` method.
 
 ``` swift
-let options = HTTPMethod(rawValue: "OPTIONS")
+let options
 ```
 
-## patch
+### `patch`
 
 `PATCH` method.
 
 ``` swift
-let patch = HTTPMethod(rawValue: "PATCH")
+let patch
 ```
 
-## post
+### `post`
 
 `POST` method.
 
 ``` swift
-let post = HTTPMethod(rawValue: "POST")
+let post
 ```
 
-## put
+### `put`
 
 `PUT` method.
 
 ``` swift
-let put = HTTPMethod(rawValue: "PUT")
+let put
 ```
 
-## trace
+### `trace`
 
 `TRACE` method.
 
 ``` swift
-let trace = HTTPMethod(rawValue: "TRACE")
+let trace
 ```
 
-## rawValue
+### `rawValue`
 
 ``` swift
-let rawValue: String
+let rawValue:​ String
 ```

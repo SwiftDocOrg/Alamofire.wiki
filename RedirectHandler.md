@@ -6,21 +6,17 @@ A type that handles how an HTTP redirect response from a remote server should be
 public protocol RedirectHandler
 ```
 
-## Conforming Types
+## Requirements
 
-\[\`Redirector\`\](Redirector)
-
-## Required Methods
-
-## task(\_:willBeRedirectedTo:for:completion:)
+## task(\_:​willBeRedirectedTo:​for:​completion:​)
 
 Determines how the HTTP redirect response should be redirected to the new request.
 
 ``` swift
-func task(_ task: URLSessionTask, willBeRedirectedTo request: URLRequest, for response: HTTPURLResponse, completion: @escaping (URLRequest?) -> Void)
+func task(_ task:​ URLSessionTask, willBeRedirectedTo request:​ URLRequest, for response:​ HTTPURLResponse, completion:​ @escaping (URLRequest?) -> Void)
 ```
 
-The `completion` closure should be passed one of three possible options:
+The `completion` closure should be passed one of three possible options:​
 
 1.  The new request specified by the redirect (this is the most common use case).
 2.  A modified version of the new request (you may want to route it somewhere else).
@@ -30,7 +26,7 @@ The `completion` closure should be passed one of three possible options:
 
 ### Parameters
 
-  - task: The task whose request resulted in a redirect.
-  - request: The URL request object to the new location specified by the redirect response.
-  - response: The response containing the server's response to the original request.
-  - completion: The closure to execute containing the new request, a modified request, or `nil`.
+  - task:​ The task whose request resulted in a redirect.
+  - request:​ The URL request object to the new location specified by the redirect response.
+  - response:​ The response containing the server's response to the original request.
+  - completion:​ The closure to execute containing the new request, a modified request, or `nil`.

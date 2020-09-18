@@ -3,24 +3,26 @@
 Type representing an empty response. Use `Empty.value` to get the static instance.
 
 ``` swift
-public struct Empty: Decodable
+public struct Empty:​ Decodable
 ```
 
-`Decodable`, [`EmptyResponse`](EmptyResponse)
+## Inheritance
+
+`Decodable`, [`EmptyResponse`](./EmptyResponse)
 
 ## Properties
 
-## value
+### `value`
 
 Static `Empty` instance used for all `Empty` responses.
 
 ``` swift
-let value = Empty()
+let value
 ```
 
 ## Methods
 
-## emptyValue()
+### `emptyValue()`
 
 ``` swift
 public static func emptyValue() -> Empty

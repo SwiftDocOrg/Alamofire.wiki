@@ -5,7 +5,7 @@ body of the URL request. Whether the query string is set or appended to any exis
 the HTTP body depends on the destination of the encoding.
 
 ``` swift
-public struct URLEncoding: ParameterEncoding
+public struct URLEncoding:​ ParameterEncoding
 ```
 
 The `Content-Type` HTTP header field of an encoded request with HTTP body is set to
@@ -19,115 +19,113 @@ square brackets appended to array keys.
 `BoolEncoding` can be used to configure how boolean values are encoded. The default behavior is to encode
 `true` as 1 and `false` as 0.
 
-[`ParameterEncoding`](ParameterEncoding)
+## Inheritance
 
-## Nested Types
-
-  - [URLEncoding.Destination](URLEncoding_Destination)
-  - [URLEncoding.ArrayEncoding](URLEncoding_ArrayEncoding)
-  - [URLEncoding.BoolEncoding](URLEncoding_BoolEncoding)
+[`ParameterEncoding`](./ParameterEncoding)
 
 ## Initializers
 
-## init(destination:arrayEncoding:boolEncoding:)
+### `init(destination:​arrayEncoding:​boolEncoding:​)`
 
 Creates an instance using the specified parameters.
 
 ``` swift
-public init(destination: Destination = .methodDependent, arrayEncoding: ArrayEncoding = .brackets, boolEncoding: BoolEncoding = .numeric)
+public init(destination:​ Destination = .methodDependent, arrayEncoding:​ ArrayEncoding = .brackets, boolEncoding:​ BoolEncoding = .numeric)
 ```
 
-### Parameters
+#### Parameters
 
-  - destination: `Destination` defining where the encoded query string will be applied. `.methodDependent` by default.
-  - arrayEncoding: `ArrayEncoding` to use. `.brackets` by default.
-  - boolEncoding: `BoolEncoding` to use. `.numeric` by default.
+  - destination:​ `Destination` defining where the encoded query string will be applied. `.methodDependent` by default.
+  - arrayEncoding:​ `ArrayEncoding` to use. `.brackets` by default.
+  - boolEncoding:​ `BoolEncoding` to use. `.numeric` by default.
 
 ## Properties
 
-## \`default\`
+### `` `default` ``
 
 Returns a default `URLEncoding` instance with a `.methodDependent` destination.
 
 ``` swift
-var `default`: URLEncoding
+var `default`:​ URLEncoding
 ```
 
-## queryString
+### `queryString`
 
 Returns a `URLEncoding` instance with a `.queryString` destination.
 
 ``` swift
-var queryString: URLEncoding
+var queryString:​ URLEncoding
 ```
 
-## httpBody
+### `httpBody`
 
 Returns a `URLEncoding` instance with an `.httpBody` destination.
 
 ``` swift
-var httpBody: URLEncoding
+var httpBody:​ URLEncoding
 ```
 
-## destination
+### `destination`
 
 The destination defining where the encoded query string is to be applied to the URL request.
 
 ``` swift
-let destination: Destination
+let destination:​ Destination
 ```
 
-## arrayEncoding
+### `arrayEncoding`
 
 The encoding to use for `Array` parameters.
 
 ``` swift
-let arrayEncoding: ArrayEncoding
+let arrayEncoding:​ ArrayEncoding
 ```
 
-## boolEncoding
+### `boolEncoding`
 
 The encoding to use for `Bool` parameters.
 
 ``` swift
-let boolEncoding: BoolEncoding
+let boolEncoding:​ BoolEncoding
 ```
 
 ## Methods
 
-## encode(\_:with:)
+### `encode(_:​with:​)`
 
 ``` swift
-public func encode(_ urlRequest: URLRequestConvertible, with parameters: Parameters?) throws  -> URLRequest
+public func encode(_ urlRequest:​ URLRequestConvertible, with parameters:​ Parameters?) throws -> URLRequest
 ```
 
-## queryComponents(fromKey:value:)
+### `queryComponents(fromKey:​value:​)`
 
 Creates a percent-escaped, URL encoded query string components from the given key-value pair recursively.
 
 ``` swift
-public func queryComponents(fromKey key: String, value: Any) -> [(String, String)]
+public func queryComponents(fromKey key:​ String, value:​ Any) -> [(String, String)]
 ```
 
-### Parameters
+#### Parameters
 
-  - key: Key of the query component.
-  - value: Value of the query component.
+  - key:​ Key of the query component.
+  - value:​ Value of the query component.
 
-### Returns
+#### Returns
 
 The percent-escaped, URL encoded query string components.
 
-## escape(\_:)
+### `escape(_:​)`
 
 Creates a percent-escaped string following RFC 3986 for a query string key or value.
 
 ``` swift
-public func escape(_ string: String) -> String
+public func escape(_ string:​ String) -> String
 ```
 
-  - Parameter string: `String` to be percent-escaped.
+#### Parameters
 
-### Returns
+  - string:​ `String` to be percent-escaped.
+
+#### Returns
 
 The percent-escaped `String`.

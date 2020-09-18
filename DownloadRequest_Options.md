@@ -4,41 +4,43 @@ A set of options to be executed prior to moving a downloaded file from the tempo
 `URL`.
 
 ``` swift
-public struct Options: OptionSet
+public struct Options:​ OptionSet
 ```
+
+## Inheritance
 
 `OptionSet`
 
 ## Initializers
 
-## init(rawValue:)
+### `init(rawValue:​)`
 
 ``` swift
-public init(rawValue: Int)
+public init(rawValue:​ Int)
 ```
 
 ## Properties
 
-## createIntermediateDirectories
+### `createIntermediateDirectories`
 
 Specifies that intermediate directories for the destination URL should be created.
 
 ``` swift
-let createIntermediateDirectories = Options(rawValue: 1 << 0)
+let createIntermediateDirectories
 ```
 
-## removePreviousFile
+### `removePreviousFile`
 
 Specifies that any previous file at the destination `URL` should be removed.
 
 ``` swift
-let removePreviousFile = Options(rawValue: 1 << 1)
+let removePreviousFile
 ```
 
-## rawValue
+### `rawValue`
 
 Returns the raw bitmask value of the option and satisfies the `RawRepresentable` protocol.
 
 ``` swift
-let rawValue: Int
+let rawValue:​ Int
 ```

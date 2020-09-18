@@ -7,33 +7,35 @@ Applications are encouraged to always validate the host and require a valid cert
 environments.
 
 ``` swift
-public final class PublicKeysTrustEvaluator: ServerTrustEvaluating
+public final class PublicKeysTrustEvaluator:​ ServerTrustEvaluating
 ```
 
-[`ServerTrustEvaluating`](ServerTrustEvaluating)
+## Inheritance
+
+[`ServerTrustEvaluating`](./ServerTrustEvaluating)
 
 ## Initializers
 
-## init(keys:performDefaultValidation:validateHost:)
+### `init(keys:​performDefaultValidation:​validateHost:​)`
 
 Creates a `PublicKeysTrustEvaluator`.
 
 ``` swift
-public init(keys: [SecKey] = Bundle.main.af.publicKeys, performDefaultValidation: Bool = true, validateHost: Bool = true)
+public init(keys:​ [SecKey] = Bundle.main.af.publicKeys, performDefaultValidation:​ Bool = true, validateHost:​ Bool = true)
 ```
 
-> Note: Default and host validation will fail when using this evaluator with self-signed certificates. Use `PinnedCertificatesTrustEvaluator` if you need to use self-signed certificates.
+> 
 
-### Parameters
+#### Parameters
 
-  - keys: The `SecKey`s to use to validate public keys. Defaults to the public keys of all certificates included in the main bundle.
-  - performDefaultValidation: Determines whether default validation should be performed in addition to evaluating the pinned certificates. `true` by default.
-  - validateHost: Determines whether or not the evaluator should validate the host, in addition to performing the default evaluation, even if `performDefaultValidation` is `false`. `true` by default.
+  - keys:​ The `SecKey`s to use to validate public keys. Defaults to the public keys of all certificates included in the main bundle.
+  - performDefaultValidation:​ Determines whether default validation should be performed in addition to evaluating the pinned certificates. `true` by default.
+  - validateHost:​ Determines whether or not the evaluator should validate the host, in addition to performing the default evaluation, even if `performDefaultValidation` is `false`. `true` by default.
 
 ## Methods
 
-## evaluate(\_:forHost:)
+### `evaluate(_:​forHost:​)`
 
 ``` swift
-public func evaluate(_ trust: SecTrust, forHost host: String) throws
+public func evaluate(_ trust:​ SecTrust, forHost host:​ String) throws
 ```

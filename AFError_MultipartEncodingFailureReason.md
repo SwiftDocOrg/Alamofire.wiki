@@ -8,106 +8,106 @@ public enum MultipartEncodingFailureReason
 
 ## Enumeration Cases
 
-## bodyPartURLInvalid
+### `bodyPartURLInvalid`
 
 The `fileURL` provided for reading an encodable body part isn't a file `URL`.
 
 ``` swift
-case bodyPartURLInvalid(url: URL)
+case bodyPartURLInvalid(url:​ URL)
 ```
 
-## bodyPartFilenameInvalid
+### `bodyPartFilenameInvalid`
 
 The filename of the `fileURL` provided has either an empty `lastPathComponent` or \`pathExtension.
 
 ``` swift
-case bodyPartFilenameInvalid(in: URL)
+case bodyPartFilenameInvalid(in:​ URL)
 ```
 
-## bodyPartFileNotReachable
+### `bodyPartFileNotReachable`
 
 The file at the `fileURL` provided was not reachable.
 
 ``` swift
-case bodyPartFileNotReachable(at: URL)
+case bodyPartFileNotReachable(at:​ URL)
 ```
 
-## bodyPartFileNotReachableWithError
+### `bodyPartFileNotReachableWithError`
 
 Attempting to check the reachability of the `fileURL` provided threw an error.
 
 ``` swift
-case bodyPartFileNotReachableWithError(atURL: URL, error: Error)
+case bodyPartFileNotReachableWithError(atURL:​ URL, error:​ Error)
 ```
 
-## bodyPartFileIsDirectory
+### `bodyPartFileIsDirectory`
 
 The file at the `fileURL` provided is actually a directory.
 
 ``` swift
-case bodyPartFileIsDirectory(at: URL)
+case bodyPartFileIsDirectory(at:​ URL)
 ```
 
-## bodyPartFileSizeNotAvailable
+### `bodyPartFileSizeNotAvailable`
 
 The size of the file at the `fileURL` provided was not returned by the system.
 
 ``` swift
-case bodyPartFileSizeNotAvailable(at: URL)
+case bodyPartFileSizeNotAvailable(at:​ URL)
 ```
 
-## bodyPartFileSizeQueryFailedWithError
+### `bodyPartFileSizeQueryFailedWithError`
 
 The attempt to find the size of the file at the `fileURL` provided threw an error.
 
 ``` swift
-case bodyPartFileSizeQueryFailedWithError(forURL: URL, error: Error)
+case bodyPartFileSizeQueryFailedWithError(forURL:​ URL, error:​ Error)
 ```
 
-## bodyPartInputStreamCreationFailed
+### `bodyPartInputStreamCreationFailed`
 
 An `InputStream` could not be created for the provided `fileURL`.
 
 ``` swift
-case bodyPartInputStreamCreationFailed(for: URL)
+case bodyPartInputStreamCreationFailed(for:​ URL)
 ```
 
-## outputStreamCreationFailed
+### `outputStreamCreationFailed`
 
 An `OutputStream` could not be created when attempting to write the encoded data to disk.
 
 ``` swift
-case outputStreamCreationFailed(for: URL)
+case outputStreamCreationFailed(for:​ URL)
 ```
 
-## outputStreamFileAlreadyExists
+### `outputStreamFileAlreadyExists`
 
 The encoded body data could not be written to disk because a file already exists at the provided `fileURL`.
 
 ``` swift
-case outputStreamFileAlreadyExists(at: URL)
+case outputStreamFileAlreadyExists(at:​ URL)
 ```
 
-## outputStreamURLInvalid
+### `outputStreamURLInvalid`
 
 The `fileURL` provided for writing the encoded body data to disk is not a file `URL`.
 
 ``` swift
-case outputStreamURLInvalid(url: URL)
+case outputStreamURLInvalid(url:​ URL)
 ```
 
-## outputStreamWriteFailed
+### `outputStreamWriteFailed`
 
 The attempt to write the encoded body data to disk failed with an underlying error.
 
 ``` swift
-case outputStreamWriteFailed(error: Error)
+case outputStreamWriteFailed(error:​ Error)
 ```
 
-## inputStreamReadFailed
+### `inputStreamReadFailed`
 
 The attempt to read an encoded body part `InputStream` failed with underlying system error.
 
 ``` swift
-case inputStreamReadFailed(error: Error)
+case inputStreamReadFailed(error:​ Error)
 ```

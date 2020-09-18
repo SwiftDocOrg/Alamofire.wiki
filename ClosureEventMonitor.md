@@ -3,830 +3,580 @@
 `EventMonitor` that allows optional closures to be set to receive events.
 
 ``` swift
-open class ClosureEventMonitor: EventMonitor
+open class ClosureEventMonitor:​ EventMonitor
 ```
 
-[`EventMonitor`](EventMonitor)
+## Inheritance
+
+[`EventMonitor`](./EventMonitor)
 
 ## Initializers
 
-## init(queue:)
+### `init(queue:​)`
 
 Creates an instance using the provided queue.
 
 ``` swift
-public init(queue: DispatchQueue = .main)
+public init(queue:​ DispatchQueue = .main)
 ```
 
-  - Parameter queue: `DispatchQueue` on which events will fired. `.main` by default.
+#### Parameters
+
+  - queue:​ `DispatchQueue` on which events will fired. `.main` by default.
 
 ## Properties
 
-## sessionDidBecomeInvalidWithError
+### `sessionDidBecomeInvalidWithError`
 
-Closure called on the `urlSession(_:didBecomeInvalidWithError:)` event.
-
-``` swift
-var sessionDidBecomeInvalidWithError: ((URLSession, Error?) -> Void)?
-```
-
-## taskDidReceiveChallenge
-
-Closure called on the `urlSession(_:task:didReceive:completionHandler:)`.
+Closure called on the `urlSession(_:​didBecomeInvalidWithError:​)` event.
 
 ``` swift
-var taskDidReceiveChallenge: ((URLSession, URLSessionTask, URLAuthenticationChallenge) -> Void)?
+var sessionDidBecomeInvalidWithError:​ ((URLSession, Error?) -> Void)?
 ```
 
-## taskDidSendBodyData
+### `taskDidReceiveChallenge`
 
-Closure that receives `urlSession(_:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:)` event.
+Closure called on the `urlSession(_:​task:​didReceive:​completionHandler:​)`.
 
 ``` swift
-var taskDidSendBodyData: ((URLSession, URLSessionTask, Int64, Int64, Int64) -> Void)?
+var taskDidReceiveChallenge:​ ((URLSession, URLSessionTask, URLAuthenticationChallenge) -> Void)?
 ```
 
-## taskNeedNewBodyStream
+### `taskDidSendBodyData`
 
-Closure called on the `urlSession(_:task:needNewBodyStream:)` event.
+Closure that receives `urlSession(_:​task:​didSendBodyData:​totalBytesSent:​totalBytesExpectedToSend:​)` event.
 
 ``` swift
-var taskNeedNewBodyStream: ((URLSession, URLSessionTask) -> Void)?
+var taskDidSendBodyData:​ ((URLSession, URLSessionTask, Int64, Int64, Int64) -> Void)?
 ```
 
-## taskWillPerformHTTPRedirection
+### `taskNeedNewBodyStream`
 
-Closure called on the `urlSession(_:task:willPerformHTTPRedirection:newRequest:completionHandler:)` event.
+Closure called on the `urlSession(_:​task:​needNewBodyStream:​)` event.
 
 ``` swift
-var taskWillPerformHTTPRedirection: ((URLSession, URLSessionTask, HTTPURLResponse, URLRequest) -> Void)?
+var taskNeedNewBodyStream:​ ((URLSession, URLSessionTask) -> Void)?
 ```
 
-## taskDidFinishCollectingMetrics
+### `taskWillPerformHTTPRedirection`
 
-Closure called on the `urlSession(_:task:didFinishCollecting:)` event.
+Closure called on the `urlSession(_:​task:​willPerformHTTPRedirection:​newRequest:​completionHandler:​)` event.
 
 ``` swift
-var taskDidFinishCollectingMetrics: ((URLSession, URLSessionTask, URLSessionTaskMetrics) -> Void)?
+var taskWillPerformHTTPRedirection:​ ((URLSession, URLSessionTask, HTTPURLResponse, URLRequest) -> Void)?
 ```
 
-## taskDidComplete
+### `taskDidFinishCollectingMetrics`
 
-Closure called on the `urlSession(_:task:didCompleteWithError:)` event.
+Closure called on the `urlSession(_:​task:​didFinishCollecting:​)` event.
 
 ``` swift
-var taskDidComplete: ((URLSession, URLSessionTask, Error?) -> Void)?
+var taskDidFinishCollectingMetrics:​ ((URLSession, URLSessionTask, URLSessionTaskMetrics) -> Void)?
 ```
 
-## taskIsWaitingForConnectivity
+### `taskDidComplete`
 
-Closure called on the `urlSession(_:taskIsWaitingForConnectivity:)` event.
+Closure called on the `urlSession(_:​task:​didCompleteWithError:​)` event.
 
 ``` swift
-var taskIsWaitingForConnectivity: ((URLSession, URLSessionTask) -> Void)?
+var taskDidComplete:​ ((URLSession, URLSessionTask, Error?) -> Void)?
 ```
 
-## dataTaskDidReceiveData
+### `taskIsWaitingForConnectivity`
 
-Closure that receives the `urlSession(_:dataTask:didReceive:)` event.
+Closure called on the `urlSession(_:​taskIsWaitingForConnectivity:​)` event.
 
 ``` swift
-var dataTaskDidReceiveData: ((URLSession, URLSessionDataTask, Data) -> Void)?
+var taskIsWaitingForConnectivity:​ ((URLSession, URLSessionTask) -> Void)?
 ```
 
-## dataTaskWillCacheResponse
+### `dataTaskDidReceiveData`
 
-Closure called on the `urlSession(_:dataTask:willCacheResponse:completionHandler:)` event.
+Closure that receives the `urlSession(_:​dataTask:​didReceive:​)` event.
 
 ``` swift
-var dataTaskWillCacheResponse: ((URLSession, URLSessionDataTask, CachedURLResponse) -> Void)?
+var dataTaskDidReceiveData:​ ((URLSession, URLSessionDataTask, Data) -> Void)?
 ```
 
-## downloadTaskDidFinishDownloadingToURL
+### `dataTaskWillCacheResponse`
 
-Closure called on the `urlSession(_:downloadTask:didFinishDownloadingTo:)` event.
+Closure called on the `urlSession(_:​dataTask:​willCacheResponse:​completionHandler:​)` event.
 
 ``` swift
-var downloadTaskDidFinishDownloadingToURL: ((URLSession, URLSessionDownloadTask, URL) -> Void)?
+var dataTaskWillCacheResponse:​ ((URLSession, URLSessionDataTask, CachedURLResponse) -> Void)?
 ```
 
-## downloadTaskDidWriteData
+### `downloadTaskDidFinishDownloadingToURL`
 
-Closure called on the `urlSession(_:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:)`
+Closure called on the `urlSession(_:​downloadTask:​didFinishDownloadingTo:​)` event.
+
+``` swift
+var downloadTaskDidFinishDownloadingToURL:​ ((URLSession, URLSessionDownloadTask, URL) -> Void)?
+```
+
+### `downloadTaskDidWriteData`
+
+Closure called on the `urlSession(_:​downloadTask:​didWriteData:​totalBytesWritten:​totalBytesExpectedToWrite:​)`
 event.
 
 ``` swift
-var downloadTaskDidWriteData: ((URLSession, URLSessionDownloadTask, Int64, Int64, Int64) -> Void)?
+var downloadTaskDidWriteData:​ ((URLSession, URLSessionDownloadTask, Int64, Int64, Int64) -> Void)?
 ```
 
-## downloadTaskDidResumeAtOffset
+### `downloadTaskDidResumeAtOffset`
 
-Closure called on the `urlSession(_:downloadTask:didResumeAtOffset:expectedTotalBytes:)` event.
+Closure called on the `urlSession(_:​downloadTask:​didResumeAtOffset:​expectedTotalBytes:​)` event.
 
 ``` swift
-var downloadTaskDidResumeAtOffset: ((URLSession, URLSessionDownloadTask, Int64, Int64) -> Void)?
+var downloadTaskDidResumeAtOffset:​ ((URLSession, URLSessionDownloadTask, Int64, Int64) -> Void)?
 ```
 
-## requestDidCreateInitialURLRequest
+### `requestDidCreateInitialURLRequest`
 
-Closure called on the `request(_:didCreateInitialURLRequest:)` event.
+Closure called on the `request(_:​didCreateInitialURLRequest:​)` event.
 
 ``` swift
-var requestDidCreateInitialURLRequest: ((Request, URLRequest) -> Void)?
+var requestDidCreateInitialURLRequest:​ ((Request, URLRequest) -> Void)?
 ```
 
-## requestDidFailToCreateURLRequestWithError
+### `requestDidFailToCreateURLRequestWithError`
 
-Closure called on the `request(_:didFailToCreateURLRequestWithError:)` event.
+Closure called on the `request(_:​didFailToCreateURLRequestWithError:​)` event.
 
 ``` swift
-var requestDidFailToCreateURLRequestWithError: ((Request, AFError) -> Void)?
+var requestDidFailToCreateURLRequestWithError:​ ((Request, AFError) -> Void)?
 ```
 
-## requestDidAdaptInitialRequestToAdaptedRequest
+### `requestDidAdaptInitialRequestToAdaptedRequest`
 
-Closure called on the `request(_:didAdaptInitialRequest:to:)` event.
+Closure called on the `request(_:​didAdaptInitialRequest:​to:​)` event.
 
 ``` swift
-var requestDidAdaptInitialRequestToAdaptedRequest: ((Request, URLRequest, URLRequest) -> Void)?
+var requestDidAdaptInitialRequestToAdaptedRequest:​ ((Request, URLRequest, URLRequest) -> Void)?
 ```
 
-## requestDidFailToAdaptURLRequestWithError
+### `requestDidFailToAdaptURLRequestWithError`
 
-Closure called on the `request(_:didFailToAdaptURLRequest:withError:)` event.
+Closure called on the `request(_:​didFailToAdaptURLRequest:​withError:​)` event.
 
 ``` swift
-var requestDidFailToAdaptURLRequestWithError: ((Request, URLRequest, AFError) -> Void)?
+var requestDidFailToAdaptURLRequestWithError:​ ((Request, URLRequest, AFError) -> Void)?
 ```
 
-## requestDidCreateURLRequest
+### `requestDidCreateURLRequest`
 
-Closure called on the `request(_:didCreateURLRequest:)` event.
+Closure called on the `request(_:​didCreateURLRequest:​)` event.
 
 ``` swift
-var requestDidCreateURLRequest: ((Request, URLRequest) -> Void)?
+var requestDidCreateURLRequest:​ ((Request, URLRequest) -> Void)?
 ```
 
-## requestDidCreateTask
+### `requestDidCreateTask`
 
-Closure called on the `request(_:didCreateTask:)` event.
+Closure called on the `request(_:​didCreateTask:​)` event.
 
 ``` swift
-var requestDidCreateTask: ((Request, URLSessionTask) -> Void)?
+var requestDidCreateTask:​ ((Request, URLSessionTask) -> Void)?
 ```
 
-## requestDidGatherMetrics
+### `requestDidGatherMetrics`
 
-Closure called on the `request(_:didGatherMetrics:)` event.
+Closure called on the `request(_:​didGatherMetrics:​)` event.
 
 ``` swift
-var requestDidGatherMetrics: ((Request, URLSessionTaskMetrics) -> Void)?
+var requestDidGatherMetrics:​ ((Request, URLSessionTaskMetrics) -> Void)?
 ```
 
-## requestDidFailTaskEarlyWithError
+### `requestDidFailTaskEarlyWithError`
 
-Closure called on the `request(_:didFailTask:earlyWithError:)` event.
+Closure called on the `request(_:​didFailTask:​earlyWithError:​)` event.
 
 ``` swift
-var requestDidFailTaskEarlyWithError: ((Request, URLSessionTask, AFError) -> Void)?
+var requestDidFailTaskEarlyWithError:​ ((Request, URLSessionTask, AFError) -> Void)?
 ```
 
-## requestDidCompleteTaskWithError
+### `requestDidCompleteTaskWithError`
 
-Closure called on the `request(_:didCompleteTask:with:)` event.
+Closure called on the `request(_:​didCompleteTask:​with:​)` event.
 
 ``` swift
-var requestDidCompleteTaskWithError: ((Request, URLSessionTask, AFError?) -> Void)?
+var requestDidCompleteTaskWithError:​ ((Request, URLSessionTask, AFError?) -> Void)?
 ```
 
-## requestIsRetrying
+### `requestIsRetrying`
 
-Closure called on the `requestIsRetrying(_:)` event.
+Closure called on the `requestIsRetrying(_:​)` event.
 
 ``` swift
-var requestIsRetrying: ((Request) -> Void)?
+var requestIsRetrying:​ ((Request) -> Void)?
 ```
 
-## requestDidFinish
+### `requestDidFinish`
 
-Closure called on the `requestDidFinish(_:)` event.
+Closure called on the `requestDidFinish(_:​)` event.
 
 ``` swift
-var requestDidFinish: ((Request) -> Void)?
+var requestDidFinish:​ ((Request) -> Void)?
 ```
 
-## requestDidResume
+### `requestDidResume`
 
-Closure called on the `requestDidResume(_:)` event.
+Closure called on the `requestDidResume(_:​)` event.
 
 ``` swift
-var requestDidResume: ((Request) -> Void)?
+var requestDidResume:​ ((Request) -> Void)?
 ```
 
-## requestDidResumeTask
+### `requestDidResumeTask`
 
-Closure called on the `request(_:didResumeTask:)` event.
+Closure called on the `request(_:​didResumeTask:​)` event.
 
 ``` swift
-var requestDidResumeTask: ((Request, URLSessionTask) -> Void)?
+var requestDidResumeTask:​ ((Request, URLSessionTask) -> Void)?
 ```
 
-## requestDidSuspend
+### `requestDidSuspend`
 
-Closure called on the `requestDidSuspend(_:)` event.
+Closure called on the `requestDidSuspend(_:​)` event.
 
 ``` swift
-var requestDidSuspend: ((Request) -> Void)?
+var requestDidSuspend:​ ((Request) -> Void)?
 ```
 
-## requestDidSuspendTask
+### `requestDidSuspendTask`
 
-Closure called on the `request(_:didSuspendTask:)` event.
+Closure called on the `request(_:​didSuspendTask:​)` event.
 
 ``` swift
-var requestDidSuspendTask: ((Request, URLSessionTask) -> Void)?
+var requestDidSuspendTask:​ ((Request, URLSessionTask) -> Void)?
 ```
 
-## requestDidCancel
+### `requestDidCancel`
 
-Closure called on the `requestDidCancel(_:)` event.
+Closure called on the `requestDidCancel(_:​)` event.
 
 ``` swift
-var requestDidCancel: ((Request) -> Void)?
+var requestDidCancel:​ ((Request) -> Void)?
 ```
 
-## requestDidCancelTask
+### `requestDidCancelTask`
 
-Closure called on the `request(_:didCancelTask:)` event.
+Closure called on the `request(_:​didCancelTask:​)` event.
 
 ``` swift
-var requestDidCancelTask: ((Request, URLSessionTask) -> Void)?
+var requestDidCancelTask:​ ((Request, URLSessionTask) -> Void)?
 ```
 
-## requestDidValidateRequestResponseDataWithResult
+### `requestDidValidateRequestResponseDataWithResult`
 
-Closure called on the `request(_:didValidateRequest:response:data:withResult:)` event.
+Closure called on the `request(_:​didValidateRequest:​response:​data:​withResult:​)` event.
 
 ``` swift
-var requestDidValidateRequestResponseDataWithResult: ((DataRequest, URLRequest?, HTTPURLResponse, Data?, Request.ValidationResult) -> Void)?
+var requestDidValidateRequestResponseDataWithResult:​ ((DataRequest, URLRequest?, HTTPURLResponse, Data?, Request.ValidationResult) -> Void)?
 ```
 
-## requestDidParseResponse
+### `requestDidParseResponse`
 
-Closure called on the `request(_:didParseResponse:)` event.
+Closure called on the `request(_:​didParseResponse:​)` event.
 
 ``` swift
-var requestDidParseResponse: ((DataRequest, DataResponse<Data?, AFError>) -> Void)?
+var requestDidParseResponse:​ ((DataRequest, DataResponse<Data?, AFError>) -> Void)?
 ```
 
-## requestDidCreateUploadable
+### `requestDidCreateUploadable`
 
-Closure called on the `request(_:didCreateUploadable:)` event.
+Closure called on the `request(_:​didCreateUploadable:​)` event.
 
 ``` swift
-var requestDidCreateUploadable: ((UploadRequest, UploadRequest.Uploadable) -> Void)?
+var requestDidCreateUploadable:​ ((UploadRequest, UploadRequest.Uploadable) -> Void)?
 ```
 
-## requestDidFailToCreateUploadableWithError
+### `requestDidFailToCreateUploadableWithError`
 
-Closure called on the `request(_:didFailToCreateUploadableWithError:)` event.
+Closure called on the `request(_:​didFailToCreateUploadableWithError:​)` event.
 
 ``` swift
-var requestDidFailToCreateUploadableWithError: ((UploadRequest, AFError) -> Void)?
+var requestDidFailToCreateUploadableWithError:​ ((UploadRequest, AFError) -> Void)?
 ```
 
-## requestDidProvideInputStream
+### `requestDidProvideInputStream`
 
-Closure called on the `request(_:didProvideInputStream:)` event.
+Closure called on the `request(_:​didProvideInputStream:​)` event.
 
 ``` swift
-var requestDidProvideInputStream: ((UploadRequest, InputStream) -> Void)?
+var requestDidProvideInputStream:​ ((UploadRequest, InputStream) -> Void)?
 ```
 
-## requestDidFinishDownloadingUsingTaskWithResult
+### `requestDidFinishDownloadingUsingTaskWithResult`
 
-Closure called on the `request(_:didFinishDownloadingUsing:with:)` event.
+Closure called on the `request(_:​didFinishDownloadingUsing:​with:​)` event.
 
 ``` swift
-var requestDidFinishDownloadingUsingTaskWithResult: ((DownloadRequest, URLSessionTask, Result<URL, AFError>) -> Void)?
+var requestDidFinishDownloadingUsingTaskWithResult:​ ((DownloadRequest, URLSessionTask, Result<URL, AFError>) -> Void)?
 ```
 
-## requestDidCreateDestinationURL
+### `requestDidCreateDestinationURL`
 
-Closure called on the `request(_:didCreateDestinationURL:)` event.
+Closure called on the `request(_:​didCreateDestinationURL:​)` event.
 
 ``` swift
-var requestDidCreateDestinationURL: ((DownloadRequest, URL) -> Void)?
+var requestDidCreateDestinationURL:​ ((DownloadRequest, URL) -> Void)?
 ```
 
-## requestDidValidateRequestResponseFileURLWithResult
+### `requestDidValidateRequestResponseFileURLWithResult`
 
-Closure called on the `request(_:didValidateRequest:response:temporaryURL:destinationURL:withResult:)` event.
+Closure called on the `request(_:​didValidateRequest:​response:​temporaryURL:​destinationURL:​withResult:​)` event.
 
 ``` swift
-var requestDidValidateRequestResponseFileURLWithResult: ((DownloadRequest, URLRequest?, HTTPURLResponse, URL?, Request.ValidationResult) -> Void)?
+var requestDidValidateRequestResponseFileURLWithResult:​ ((DownloadRequest, URLRequest?, HTTPURLResponse, URL?, Request.ValidationResult) -> Void)?
 ```
 
-## requestDidParseDownloadResponse
+### `requestDidParseDownloadResponse`
 
-Closure called on the `request(_:didParseResponse:)` event.
+Closure called on the `request(_:​didParseResponse:​)` event.
 
 ``` swift
-var requestDidParseDownloadResponse: ((DownloadRequest, DownloadResponse<URL?, AFError>) -> Void)?
+var requestDidParseDownloadResponse:​ ((DownloadRequest, DownloadResponse<URL?, AFError>) -> Void)?
 ```
 
-## queue
+### `queue`
 
 ``` swift
-let queue: DispatchQueue
-```
-
-## queue
-
-The default queue on which `CompositeEventMonitor`s will call the `EventMonitor` methods. `.main` by default.
-
-``` swift
-var queue: DispatchQueue
+let queue:​ DispatchQueue
 ```
 
 ## Methods
 
-## urlSession(\_:didBecomeInvalidWithError:)
+### `urlSession(_:​didBecomeInvalidWithError:​)`
 
 ``` swift
-open func urlSession(_ session: URLSession, didBecomeInvalidWithError error: Error?)
+open func urlSession(_ session:​ URLSession, didBecomeInvalidWithError error:​ Error?)
 ```
 
-## urlSession(\_:task:didReceive:)
+### `urlSession(_:​task:​didReceive:​)`
 
 ``` swift
-open func urlSession(_ session: URLSession, task: URLSessionTask, didReceive challenge: URLAuthenticationChallenge)
+open func urlSession(_ session:​ URLSession, task:​ URLSessionTask, didReceive challenge:​ URLAuthenticationChallenge)
 ```
 
-## urlSession(\_:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:)
+### `urlSession(_:​task:​didSendBodyData:​totalBytesSent:​totalBytesExpectedToSend:​)`
 
 ``` swift
-open func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64, totalBytesSent: Int64, totalBytesExpectedToSend: Int64)
+open func urlSession(_ session:​ URLSession, task:​ URLSessionTask, didSendBodyData bytesSent:​ Int64, totalBytesSent:​ Int64, totalBytesExpectedToSend:​ Int64)
 ```
 
-## urlSession(\_:taskNeedsNewBodyStream:)
+### `urlSession(_:​taskNeedsNewBodyStream:​)`
 
 ``` swift
-open func urlSession(_ session: URLSession, taskNeedsNewBodyStream task: URLSessionTask)
+open func urlSession(_ session:​ URLSession, taskNeedsNewBodyStream task:​ URLSessionTask)
 ```
 
-## urlSession(\_:task:willPerformHTTPRedirection:newRequest:)
+### `urlSession(_:​task:​willPerformHTTPRedirection:​newRequest:​)`
 
 ``` swift
-open func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest)
+open func urlSession(_ session:​ URLSession, task:​ URLSessionTask, willPerformHTTPRedirection response:​ HTTPURLResponse, newRequest request:​ URLRequest)
 ```
 
-## urlSession(\_:task:didFinishCollecting:)
+### `urlSession(_:​task:​didFinishCollecting:​)`
 
 ``` swift
-open func urlSession(_ session: URLSession, task: URLSessionTask, didFinishCollecting metrics: URLSessionTaskMetrics)
+open func urlSession(_ session:​ URLSession, task:​ URLSessionTask, didFinishCollecting metrics:​ URLSessionTaskMetrics)
 ```
 
-## urlSession(\_:task:didCompleteWithError:)
+### `urlSession(_:​task:​didCompleteWithError:​)`
 
 ``` swift
-open func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?)
+open func urlSession(_ session:​ URLSession, task:​ URLSessionTask, didCompleteWithError error:​ Error?)
 ```
 
-## urlSession(\_:taskIsWaitingForConnectivity:)
+### `urlSession(_:​taskIsWaitingForConnectivity:​)`
 
 ``` swift
-open func urlSession(_ session: URLSession, taskIsWaitingForConnectivity task: URLSessionTask)
+open func urlSession(_ session:​ URLSession, taskIsWaitingForConnectivity task:​ URLSessionTask)
 ```
 
-## urlSession(\_:dataTask:didReceive:)
+### `urlSession(_:​dataTask:​didReceive:​)`
 
 ``` swift
-open func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data)
+open func urlSession(_ session:​ URLSession, dataTask:​ URLSessionDataTask, didReceive data:​ Data)
 ```
 
-## urlSession(\_:dataTask:willCacheResponse:)
+### `urlSession(_:​dataTask:​willCacheResponse:​)`
 
 ``` swift
-open func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, willCacheResponse proposedResponse: CachedURLResponse)
+open func urlSession(_ session:​ URLSession, dataTask:​ URLSessionDataTask, willCacheResponse proposedResponse:​ CachedURLResponse)
 ```
 
-## urlSession(\_:downloadTask:didResumeAtOffset:expectedTotalBytes:)
+### `urlSession(_:​downloadTask:​didResumeAtOffset:​expectedTotalBytes:​)`
 
 ``` swift
-open func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didResumeAtOffset fileOffset: Int64, expectedTotalBytes: Int64)
+open func urlSession(_ session:​ URLSession, downloadTask:​ URLSessionDownloadTask, didResumeAtOffset fileOffset:​ Int64, expectedTotalBytes:​ Int64)
 ```
 
-## urlSession(\_:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:)
+### `urlSession(_:​downloadTask:​didWriteData:​totalBytesWritten:​totalBytesExpectedToWrite:​)`
 
 ``` swift
-open func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64)
+open func urlSession(_ session:​ URLSession, downloadTask:​ URLSessionDownloadTask, didWriteData bytesWritten:​ Int64, totalBytesWritten:​ Int64, totalBytesExpectedToWrite:​ Int64)
 ```
 
-## urlSession(\_:downloadTask:didFinishDownloadingTo:)
+### `urlSession(_:​downloadTask:​didFinishDownloadingTo:​)`
 
 ``` swift
-open func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL)
+open func urlSession(_ session:​ URLSession, downloadTask:​ URLSessionDownloadTask, didFinishDownloadingTo location:​ URL)
 ```
 
-## request(\_:didCreateInitialURLRequest:)
+### `request(_:​didCreateInitialURLRequest:​)`
 
 ``` swift
-open func request(_ request: Request, didCreateInitialURLRequest urlRequest: URLRequest)
+open func request(_ request:​ Request, didCreateInitialURLRequest urlRequest:​ URLRequest)
 ```
 
-## request(\_:didFailToCreateURLRequestWithError:)
+### `request(_:​didFailToCreateURLRequestWithError:​)`
 
 ``` swift
-open func request(_ request: Request, didFailToCreateURLRequestWithError error: AFError)
+open func request(_ request:​ Request, didFailToCreateURLRequestWithError error:​ AFError)
 ```
 
-## request(\_:didAdaptInitialRequest:to:)
+### `request(_:​didAdaptInitialRequest:​to:​)`
 
 ``` swift
-open func request(_ request: Request, didAdaptInitialRequest initialRequest: URLRequest, to adaptedRequest: URLRequest)
+open func request(_ request:​ Request, didAdaptInitialRequest initialRequest:​ URLRequest, to adaptedRequest:​ URLRequest)
 ```
 
-## request(\_:didFailToAdaptURLRequest:withError:)
+### `request(_:​didFailToAdaptURLRequest:​withError:​)`
 
 ``` swift
-open func request(_ request: Request, didFailToAdaptURLRequest initialRequest: URLRequest, withError error: AFError)
+open func request(_ request:​ Request, didFailToAdaptURLRequest initialRequest:​ URLRequest, withError error:​ AFError)
 ```
 
-## request(\_:didCreateURLRequest:)
+### `request(_:​didCreateURLRequest:​)`
 
 ``` swift
-open func request(_ request: Request, didCreateURLRequest urlRequest: URLRequest)
+open func request(_ request:​ Request, didCreateURLRequest urlRequest:​ URLRequest)
 ```
 
-## request(\_:didCreateTask:)
+### `request(_:​didCreateTask:​)`
 
 ``` swift
-open func request(_ request: Request, didCreateTask task: URLSessionTask)
+open func request(_ request:​ Request, didCreateTask task:​ URLSessionTask)
 ```
 
-## request(\_:didGatherMetrics:)
+### `request(_:​didGatherMetrics:​)`
 
 ``` swift
-open func request(_ request: Request, didGatherMetrics metrics: URLSessionTaskMetrics)
+open func request(_ request:​ Request, didGatherMetrics metrics:​ URLSessionTaskMetrics)
 ```
 
-## request(\_:didFailTask:earlyWithError:)
+### `request(_:​didFailTask:​earlyWithError:​)`
 
 ``` swift
-open func request(_ request: Request, didFailTask task: URLSessionTask, earlyWithError error: AFError)
+open func request(_ request:​ Request, didFailTask task:​ URLSessionTask, earlyWithError error:​ AFError)
 ```
 
-## request(\_:didCompleteTask:with:)
+### `request(_:​didCompleteTask:​with:​)`
 
 ``` swift
-open func request(_ request: Request, didCompleteTask task: URLSessionTask, with error: AFError?)
+open func request(_ request:​ Request, didCompleteTask task:​ URLSessionTask, with error:​ AFError?)
 ```
 
-## requestIsRetrying(\_:)
+### `requestIsRetrying(_:​)`
 
 ``` swift
-open func requestIsRetrying(_ request: Request)
+open func requestIsRetrying(_ request:​ Request)
 ```
 
-## requestDidFinish(\_:)
+### `requestDidFinish(_:​)`
 
 ``` swift
-open func requestDidFinish(_ request: Request)
+open func requestDidFinish(_ request:​ Request)
 ```
 
-## requestDidResume(\_:)
+### `requestDidResume(_:​)`
 
 ``` swift
-open func requestDidResume(_ request: Request)
+open func requestDidResume(_ request:​ Request)
 ```
 
-## request(\_:didResumeTask:)
+### `request(_:​didResumeTask:​)`
 
 ``` swift
-public func request(_ request: Request, didResumeTask task: URLSessionTask)
+public func request(_ request:​ Request, didResumeTask task:​ URLSessionTask)
 ```
 
-## requestDidSuspend(\_:)
+### `requestDidSuspend(_:​)`
 
 ``` swift
-open func requestDidSuspend(_ request: Request)
+open func requestDidSuspend(_ request:​ Request)
 ```
 
-## request(\_:didSuspendTask:)
+### `request(_:​didSuspendTask:​)`
 
 ``` swift
-public func request(_ request: Request, didSuspendTask task: URLSessionTask)
+public func request(_ request:​ Request, didSuspendTask task:​ URLSessionTask)
 ```
 
-## requestDidCancel(\_:)
+### `requestDidCancel(_:​)`
 
 ``` swift
-open func requestDidCancel(_ request: Request)
+open func requestDidCancel(_ request:​ Request)
 ```
 
-## request(\_:didCancelTask:)
+### `request(_:​didCancelTask:​)`
 
 ``` swift
-public func request(_ request: Request, didCancelTask task: URLSessionTask)
+public func request(_ request:​ Request, didCancelTask task:​ URLSessionTask)
 ```
 
-## request(\_:didValidateRequest:response:data:withResult:)
+### `request(_:​didValidateRequest:​response:​data:​withResult:​)`
 
 ``` swift
-open func request(_ request: DataRequest, didValidateRequest urlRequest: URLRequest?, response: HTTPURLResponse, data: Data?, withResult result: Request.ValidationResult)
+open func request(_ request:​ DataRequest, didValidateRequest urlRequest:​ URLRequest?, response:​ HTTPURLResponse, data:​ Data?, withResult result:​ Request.ValidationResult)
 ```
 
-## request(\_:didParseResponse:)
+### `request(_:​didParseResponse:​)`
 
 ``` swift
-open func request(_ request: DataRequest, didParseResponse response: DataResponse<Data?, AFError>)
+open func request(_ request:​ DataRequest, didParseResponse response:​ DataResponse<Data?, AFError>)
 ```
 
-## request(\_:didCreateUploadable:)
+### `request(_:​didCreateUploadable:​)`
 
 ``` swift
-open func request(_ request: UploadRequest, didCreateUploadable uploadable: UploadRequest.Uploadable)
+open func request(_ request:​ UploadRequest, didCreateUploadable uploadable:​ UploadRequest.Uploadable)
 ```
 
-## request(\_:didFailToCreateUploadableWithError:)
+### `request(_:​didFailToCreateUploadableWithError:​)`
 
 ``` swift
-open func request(_ request: UploadRequest, didFailToCreateUploadableWithError error: AFError)
+open func request(_ request:​ UploadRequest, didFailToCreateUploadableWithError error:​ AFError)
 ```
 
-## request(\_:didProvideInputStream:)
+### `request(_:​didProvideInputStream:​)`
 
 ``` swift
-open func request(_ request: UploadRequest, didProvideInputStream stream: InputStream)
+open func request(_ request:​ UploadRequest, didProvideInputStream stream:​ InputStream)
 ```
 
-## request(\_:didFinishDownloadingUsing:with:)
+### `request(_:​didFinishDownloadingUsing:​with:​)`
 
 ``` swift
-open func request(_ request: DownloadRequest, didFinishDownloadingUsing task: URLSessionTask, with result: Result<URL, AFError>)
+open func request(_ request:​ DownloadRequest, didFinishDownloadingUsing task:​ URLSessionTask, with result:​ Result<URL, AFError>)
 ```
 
-## request(\_:didCreateDestinationURL:)
+### `request(_:​didCreateDestinationURL:​)`
 
 ``` swift
-open func request(_ request: DownloadRequest, didCreateDestinationURL url: URL)
+open func request(_ request:​ DownloadRequest, didCreateDestinationURL url:​ URL)
 ```
 
-## request(\_:didValidateRequest:response:fileURL:withResult:)
+### `request(_:​didValidateRequest:​response:​fileURL:​withResult:​)`
 
 ``` swift
-open func request(_ request: DownloadRequest, didValidateRequest urlRequest: URLRequest?, response: HTTPURLResponse, fileURL: URL?, withResult result: Request.ValidationResult)
+open func request(_ request:​ DownloadRequest, didValidateRequest urlRequest:​ URLRequest?, response:​ HTTPURLResponse, fileURL:​ URL?, withResult result:​ Request.ValidationResult)
 ```
 
-## request(\_:didParseResponse:)
+### `request(_:​didParseResponse:​)`
 
 ``` swift
-open func request(_ request: DownloadRequest, didParseResponse response: DownloadResponse<URL?, AFError>)
-```
-
-## urlSession(\_:didBecomeInvalidWithError:)
-
-``` swift
-public func urlSession(_ session: URLSession, didBecomeInvalidWithError error: Error?)
-```
-
-## urlSession(\_:task:didReceive:)
-
-``` swift
-public func urlSession(_ session: URLSession, task: URLSessionTask, didReceive challenge: URLAuthenticationChallenge)
-```
-
-## urlSession(\_:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:)
-
-``` swift
-public func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64, totalBytesSent: Int64, totalBytesExpectedToSend: Int64)
-```
-
-## urlSession(\_:taskNeedsNewBodyStream:)
-
-``` swift
-public func urlSession(_ session: URLSession, taskNeedsNewBodyStream task: URLSessionTask)
-```
-
-## urlSession(\_:task:willPerformHTTPRedirection:newRequest:)
-
-``` swift
-public func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest)
-```
-
-## urlSession(\_:task:didFinishCollecting:)
-
-``` swift
-public func urlSession(_ session: URLSession, task: URLSessionTask, didFinishCollecting metrics: URLSessionTaskMetrics)
-```
-
-## urlSession(\_:task:didCompleteWithError:)
-
-``` swift
-public func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?)
-```
-
-## urlSession(\_:taskIsWaitingForConnectivity:)
-
-``` swift
-public func urlSession(_ session: URLSession, taskIsWaitingForConnectivity task: URLSessionTask)
-```
-
-## urlSession(\_:dataTask:didReceive:)
-
-``` swift
-public func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data)
-```
-
-## urlSession(\_:dataTask:willCacheResponse:)
-
-``` swift
-public func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, willCacheResponse proposedResponse: CachedURLResponse)
-```
-
-## urlSession(\_:downloadTask:didResumeAtOffset:expectedTotalBytes:)
-
-``` swift
-public func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didResumeAtOffset fileOffset: Int64, expectedTotalBytes: Int64)
-```
-
-## urlSession(\_:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:)
-
-``` swift
-public func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64)
-```
-
-## urlSession(\_:downloadTask:didFinishDownloadingTo:)
-
-``` swift
-public func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL)
-```
-
-## request(\_:didCreateInitialURLRequest:)
-
-``` swift
-public func request(_ request: Request, didCreateInitialURLRequest urlRequest: URLRequest)
-```
-
-## request(\_:didFailToCreateURLRequestWithError:)
-
-``` swift
-public func request(_ request: Request, didFailToCreateURLRequestWithError error: AFError)
-```
-
-## request(\_:didAdaptInitialRequest:to:)
-
-``` swift
-public func request(_ request: Request, didAdaptInitialRequest initialRequest: URLRequest, to adaptedRequest: URLRequest)
-```
-
-## request(\_:didFailToAdaptURLRequest:withError:)
-
-``` swift
-public func request(_ request: Request, didFailToAdaptURLRequest initialRequest: URLRequest, withError error: AFError)
-```
-
-## request(\_:didCreateURLRequest:)
-
-``` swift
-public func request(_ request: Request, didCreateURLRequest urlRequest: URLRequest)
-```
-
-## request(\_:didCreateTask:)
-
-``` swift
-public func request(_ request: Request, didCreateTask task: URLSessionTask)
-```
-
-## request(\_:didGatherMetrics:)
-
-``` swift
-public func request(_ request: Request, didGatherMetrics metrics: URLSessionTaskMetrics)
-```
-
-## request(\_:didFailTask:earlyWithError:)
-
-``` swift
-public func request(_ request: Request, didFailTask task: URLSessionTask, earlyWithError error: AFError)
-```
-
-## request(\_:didCompleteTask:with:)
-
-``` swift
-public func request(_ request: Request, didCompleteTask task: URLSessionTask, with error: AFError?)
-```
-
-## requestIsRetrying(\_:)
-
-``` swift
-public func requestIsRetrying(_ request: Request)
-```
-
-## requestDidFinish(\_:)
-
-``` swift
-public func requestDidFinish(_ request: Request)
-```
-
-## requestDidResume(\_:)
-
-``` swift
-public func requestDidResume(_ request: Request)
-```
-
-## request(\_:didResumeTask:)
-
-``` swift
-public func request(_ request: Request, didResumeTask task: URLSessionTask)
-```
-
-## requestDidSuspend(\_:)
-
-``` swift
-public func requestDidSuspend(_ request: Request)
-```
-
-## request(\_:didSuspendTask:)
-
-``` swift
-public func request(_ request: Request, didSuspendTask task: URLSessionTask)
-```
-
-## requestDidCancel(\_:)
-
-``` swift
-public func requestDidCancel(_ request: Request)
-```
-
-## request(\_:didCancelTask:)
-
-``` swift
-public func request(_ request: Request, didCancelTask task: URLSessionTask)
-```
-
-## request(\_:didValidateRequest:response:data:withResult:)
-
-``` swift
-public func request(_ request: DataRequest, didValidateRequest urlRequest: URLRequest?, response: HTTPURLResponse, data: Data?, withResult result: Request.ValidationResult)
-```
-
-## request(\_:didParseResponse:)
-
-``` swift
-public func request(_ request: DataRequest, didParseResponse response: DataResponse<Data?, AFError>)
-```
-
-## request(\_:didParseResponse:)
-
-``` swift
-public func request<Value>(_ request: DataRequest, didParseResponse response: DataResponse<Value, AFError>)
-```
-
-## request(\_:didCreateUploadable:)
-
-``` swift
-public func request(_ request: UploadRequest, didCreateUploadable uploadable: UploadRequest.Uploadable)
-```
-
-## request(\_:didFailToCreateUploadableWithError:)
-
-``` swift
-public func request(_ request: UploadRequest, didFailToCreateUploadableWithError error: AFError)
-```
-
-## request(\_:didProvideInputStream:)
-
-``` swift
-public func request(_ request: UploadRequest, didProvideInputStream stream: InputStream)
-```
-
-## request(\_:didFinishDownloadingUsing:with:)
-
-``` swift
-public func request(_ request: DownloadRequest, didFinishDownloadingUsing task: URLSessionTask, with result: Result<URL, AFError>)
-```
-
-## request(\_:didCreateDestinationURL:)
-
-``` swift
-public func request(_ request: DownloadRequest, didCreateDestinationURL url: URL)
-```
-
-## request(\_:didValidateRequest:response:fileURL:withResult:)
-
-``` swift
-public func request(_ request: DownloadRequest, didValidateRequest urlRequest: URLRequest?, response: HTTPURLResponse, fileURL: URL?, withResult result: Request.ValidationResult)
-```
-
-## request(\_:didParseResponse:)
-
-``` swift
-public func request(_ request: DownloadRequest, didParseResponse response: DownloadResponse<URL?, AFError>)
-```
-
-## request(\_:didParseResponse:)
-
-``` swift
-public func request<Value>(_ request: DownloadRequest, didParseResponse response: DownloadResponse<Value, AFError>)
+open func request(_ request:​ DownloadRequest, didParseResponse response:​ DownloadResponse<URL?, AFError>)
 ```

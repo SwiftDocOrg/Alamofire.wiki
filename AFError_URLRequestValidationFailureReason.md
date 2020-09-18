@@ -8,10 +8,10 @@ public enum URLRequestValidationFailureReason
 
 ## Enumeration Cases
 
-## bodyDataInGETRequest
+### `bodyDataInGETRequest`
 
 URLRequest with GET method had body data.
 
 ``` swift
-case bodyDataInGETRequest(: Data)
+case bodyDataInGETRequest(:​ Data)
 ```

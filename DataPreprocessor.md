@@ -6,18 +6,16 @@ Type used to preprocess `Data` before it handled by a serializer.
 public protocol DataPreprocessor
 ```
 
-## Conforming Types
+## Requirements
 
-\[\`GoogleXSSIPreprocessor\`\](GoogleXSSIPreprocessor), \[\`PassthroughPreprocessor\`\](PassthroughPreprocessor)
-
-## Required Methods
-
-## preprocess(\_:)
+## preprocess(\_:​)
 
 Process           `Data` before it's handled by a serializer.
 
 ``` swift
-func preprocess(_ data: Data) throws  -> Data
+func preprocess(_ data:​ Data) throws -> Data
 ```
 
-  - Parameter data: The raw `Data` to process.
+### Parameters
+
+  - data:​ The raw `Data` to process.

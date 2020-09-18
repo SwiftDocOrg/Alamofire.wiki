@@ -8,7 +8,7 @@ public enum Behavior
 
 ## Enumeration Cases
 
-## cache
+### `cache`
 
 Stores the cached response in the cache.
 
@@ -16,7 +16,7 @@ Stores the cached response in the cache.
 case cache
 ```
 
-## doNotCache
+### `doNotCache`
 
 Prevents the cached response from being stored in the cache.
 
@@ -24,10 +24,10 @@ Prevents the cached response from being stored in the cache.
 case doNotCache
 ```
 
-## modify
+### `modify`
 
 Modifies the cached response before storing it in the cache.
 
 ``` swift
-case modify(: (URLSessionDataTask, CachedURLResponse) -> CachedURLResponse?)
+case modify(:​ (URLSessionDataTask, CachedURLResponse) -> CachedURLResponse?)
 ```

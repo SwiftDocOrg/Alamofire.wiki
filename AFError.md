@@ -7,45 +7,37 @@ their own associated reasons.
 public enum AFError
 ```
 
+## Inheritance
+
 `Error`, `LocalizedError`
-
-## Nested Types
-
-  - [AFError.MultipartEncodingFailureReason](AFError_MultipartEncodingFailureReason)
-  - [AFError.ParameterEncodingFailureReason](AFError_ParameterEncodingFailureReason)
-  - [AFError.ParameterEncoderFailureReason](AFError_ParameterEncoderFailureReason)
-  - [AFError.ResponseValidationFailureReason](AFError_ResponseValidationFailureReason)
-  - [AFError.ResponseSerializationFailureReason](AFError_ResponseSerializationFailureReason)
-  - [AFError.ServerTrustFailureReason](AFError_ServerTrustFailureReason)
-  - [AFError.URLRequestValidationFailureReason](AFError_URLRequestValidationFailureReason)
 
 ## Enumeration Cases
 
-## createUploadableFailed
+### `createUploadableFailed`
 
 `UploadableConvertible` threw an error in `createUploadable()`.
 
 ``` swift
-case createUploadableFailed(error: Error)
+case createUploadableFailed(error:​ Error)
 ```
 
-## createURLRequestFailed
+### `createURLRequestFailed`
 
 `URLRequestConvertible` threw an error in `asURLRequest()`.
 
 ``` swift
-case createURLRequestFailed(error: Error)
+case createURLRequestFailed(error:​ Error)
 ```
 
-## downloadedFileMoveFailed
+### `downloadedFileMoveFailed`
 
 `SessionDelegate` threw an error while attempting to move downloaded file to destination URL.
 
 ``` swift
-case downloadedFileMoveFailed(error: Error, source: URL, destination: URL)
+case downloadedFileMoveFailed(error:​ Error, source:​ URL, destination:​ URL)
 ```
 
-## explicitlyCancelled
+### `explicitlyCancelled`
 
 `Request` was explicitly cancelled.
 
@@ -53,79 +45,79 @@ case downloadedFileMoveFailed(error: Error, source: URL, destination: URL)
 case explicitlyCancelled
 ```
 
-## invalidURL
+### `invalidURL`
 
 `URLConvertible` type failed to create a valid `URL`.
 
 ``` swift
-case invalidURL(url: URLConvertible)
+case invalidURL(url:​ URLConvertible)
 ```
 
-## multipartEncodingFailed
+### `multipartEncodingFailed`
 
 Multipart form encoding failed.
 
 ``` swift
-case multipartEncodingFailed(reason: MultipartEncodingFailureReason)
+case multipartEncodingFailed(reason:​ MultipartEncodingFailureReason)
 ```
 
-## parameterEncodingFailed
+### `parameterEncodingFailed`
 
 `ParameterEncoding` threw an error during the encoding process.
 
 ``` swift
-case parameterEncodingFailed(reason: ParameterEncodingFailureReason)
+case parameterEncodingFailed(reason:​ ParameterEncodingFailureReason)
 ```
 
-## parameterEncoderFailed
+### `parameterEncoderFailed`
 
 `ParameterEncoder` threw an error while running the encoder.
 
 ``` swift
-case parameterEncoderFailed(reason: ParameterEncoderFailureReason)
+case parameterEncoderFailed(reason:​ ParameterEncoderFailureReason)
 ```
 
-## requestAdaptationFailed
+### `requestAdaptationFailed`
 
 `RequestAdapter` threw an error during adaptation.
 
 ``` swift
-case requestAdaptationFailed(error: Error)
+case requestAdaptationFailed(error:​ Error)
 ```
 
-## requestRetryFailed
+### `requestRetryFailed`
 
 `RequestRetrier` threw an error during the request retry process.
 
 ``` swift
-case requestRetryFailed(retryError: Error, originalError: Error)
+case requestRetryFailed(retryError:​ Error, originalError:​ Error)
 ```
 
-## responseValidationFailed
+### `responseValidationFailed`
 
 Response validation failed.
 
 ``` swift
-case responseValidationFailed(reason: ResponseValidationFailureReason)
+case responseValidationFailed(reason:​ ResponseValidationFailureReason)
 ```
 
-## responseSerializationFailed
+### `responseSerializationFailed`
 
 Response serialization failed.
 
 ``` swift
-case responseSerializationFailed(reason: ResponseSerializationFailureReason)
+case responseSerializationFailed(reason:​ ResponseSerializationFailureReason)
 ```
 
-## serverTrustEvaluationFailed
+### `serverTrustEvaluationFailed`
 
 `ServerTrustEvaluating` instance threw an error during trust evaluation.
 
 ``` swift
-case serverTrustEvaluationFailed(reason: ServerTrustFailureReason)
+case serverTrustEvaluationFailed(reason:​ ServerTrustFailureReason)
 ```
 
-## sessionDeinitialized
+### `sessionDeinitialized`
 
 `Session` which issued the `Request` was deinitialized, most likely because its reference went out of scope.
 
@@ -133,266 +125,248 @@ case serverTrustEvaluationFailed(reason: ServerTrustFailureReason)
 case sessionDeinitialized
 ```
 
-## sessionInvalidated
+### `sessionInvalidated`
 
 `Session` was explicitly invalidated, possibly with the `Error` produced by the underlying `URLSession`.
 
 ``` swift
-case sessionInvalidated(error: Error?)
+case sessionInvalidated(error:​ Error?)
 ```
 
-## sessionTaskFailed
+### `sessionTaskFailed`
 
 `URLSessionTask` completed with error.
 
 ``` swift
-case sessionTaskFailed(error: Error)
+case sessionTaskFailed(error:​ Error)
 ```
 
-## urlRequestValidationFailed
+### `urlRequestValidationFailed`
 
 `URLRequest` failed validation.
 
 ``` swift
-case urlRequestValidationFailed(reason: URLRequestValidationFailureReason)
+case urlRequestValidationFailed(reason:​ URLRequestValidationFailureReason)
 ```
 
 ## Properties
 
-## asAFError
-
-Returns the instance cast as an `AFError`.
-
-``` swift
-var asAFError: AFError?
-```
-
-## isSessionDeinitializedError
+### `isSessionDeinitializedError`
 
 Returns whether the instance is `.sessionDeinitialized`.
 
 ``` swift
-var isSessionDeinitializedError: Bool
+var isSessionDeinitializedError:​ Bool
 ```
 
-## isSessionInvalidatedError
+### `isSessionInvalidatedError`
 
 Returns whether the instance is `.sessionInvalidated`.
 
 ``` swift
-var isSessionInvalidatedError: Bool
+var isSessionInvalidatedError:​ Bool
 ```
 
-## isExplicitlyCancelledError
+### `isExplicitlyCancelledError`
 
 Returns whether the instance is `.explicitlyCancelled`.
 
 ``` swift
-var isExplicitlyCancelledError: Bool
+var isExplicitlyCancelledError:​ Bool
 ```
 
-## isInvalidURLError
+### `isInvalidURLError`
 
 Returns whether the instance is `.invalidURL`.
 
 ``` swift
-var isInvalidURLError: Bool
+var isInvalidURLError:​ Bool
 ```
 
-## isParameterEncodingError
+### `isParameterEncodingError`
 
 Returns whether the instance is `.parameterEncodingFailed`. When `true`, the `underlyingError` property will
 contain the associated value.
 
 ``` swift
-var isParameterEncodingError: Bool
+var isParameterEncodingError:​ Bool
 ```
 
-## isParameterEncoderError
+### `isParameterEncoderError`
 
 Returns whether the instance is `.parameterEncoderFailed`. When `true`, the `underlyingError` property will
 contain the associated value.
 
 ``` swift
-var isParameterEncoderError: Bool
+var isParameterEncoderError:​ Bool
 ```
 
-## isMultipartEncodingError
+### `isMultipartEncodingError`
 
 Returns whether the instance is `.multipartEncodingFailed`. When `true`, the `url` and `underlyingError`
 properties will contain the associated values.
 
 ``` swift
-var isMultipartEncodingError: Bool
+var isMultipartEncodingError:​ Bool
 ```
 
-## isRequestAdaptationError
+### `isRequestAdaptationError`
 
 Returns whether the instance is `.requestAdaptationFailed`. When `true`, the `underlyingError` property will
 contain the associated value.
 
 ``` swift
-var isRequestAdaptationError: Bool
+var isRequestAdaptationError:​ Bool
 ```
 
-## isResponseValidationError
+### `isResponseValidationError`
 
 Returns whether the instance is `.responseValidationFailed`. When `true`, the `acceptableContentTypes`,
 `responseContentType`,  `responseCode`, and `underlyingError` properties will contain the associated values.
 
 ``` swift
-var isResponseValidationError: Bool
+var isResponseValidationError:​ Bool
 ```
 
-## isResponseSerializationError
+### `isResponseSerializationError`
 
 Returns whether the instance is `.responseSerializationFailed`. When `true`, the `failedStringEncoding` and
 `underlyingError` properties will contain the associated values.
 
 ``` swift
-var isResponseSerializationError: Bool
+var isResponseSerializationError:​ Bool
 ```
 
-## isServerTrustEvaluationError
+### `isServerTrustEvaluationError`
 
 Returns whether the instance is `.serverTrustEvaluationFailed`. When `true`, the `underlyingError` property will
 contain the associated value.
 
 ``` swift
-var isServerTrustEvaluationError: Bool
+var isServerTrustEvaluationError:​ Bool
 ```
 
-## isRequestRetryError
+### `isRequestRetryError`
 
 Returns whether the instance is `requestRetryFailed`. When `true`, the `underlyingError` property will
 contain the associated value.
 
 ``` swift
-var isRequestRetryError: Bool
+var isRequestRetryError:​ Bool
 ```
 
-## isCreateUploadableError
+### `isCreateUploadableError`
 
 Returns whether the instance is `createUploadableFailed`. When `true`, the `underlyingError` property will
 contain the associated value.
 
 ``` swift
-var isCreateUploadableError: Bool
+var isCreateUploadableError:​ Bool
 ```
 
-## isCreateURLRequestError
+### `isCreateURLRequestError`
 
 Returns whether the instance is `createURLRequestFailed`. When `true`, the `underlyingError` property will
 contain the associated value.
 
 ``` swift
-var isCreateURLRequestError: Bool
+var isCreateURLRequestError:​ Bool
 ```
 
-## isDownloadedFileMoveError
+### `isDownloadedFileMoveError`
 
 Returns whether the instance is `downloadedFileMoveFailed`. When `true`, the `destination` and `underlyingError` properties will
 contain the associated values.
 
 ``` swift
-var isDownloadedFileMoveError: Bool
+var isDownloadedFileMoveError:​ Bool
 ```
 
-## isSessionTaskError
+### `isSessionTaskError`
 
 Returns whether the instance is `createURLRequestFailed`. When `true`, the `underlyingError` property will
 contain the associated value.
 
 ``` swift
-var isSessionTaskError: Bool
+var isSessionTaskError:​ Bool
 ```
 
-## urlConvertible
+### `urlConvertible`
 
 The `URLConvertible` associated with the error.
 
 ``` swift
-var urlConvertible: URLConvertible?
+var urlConvertible:​ URLConvertible?
 ```
 
-## url
+### `url`
 
 The `URL` associated with the error.
 
 ``` swift
-var url: URL?
+var url:​ URL?
 ```
 
-## underlyingError
+### `underlyingError`
 
 The underlying `Error` responsible for generating the failure associated with `.sessionInvalidated`,
 `.parameterEncodingFailed`, `.parameterEncoderFailed`, `.multipartEncodingFailed`, `.requestAdaptationFailed`,
 `.responseSerializationFailed`, `.requestRetryFailed` errors.
 
 ``` swift
-var underlyingError: Error?
+var underlyingError:​ Error?
 ```
 
-## acceptableContentTypes
+### `acceptableContentTypes`
 
 The acceptable `Content-Type`s of a `.responseValidationFailed` error.
 
 ``` swift
-var acceptableContentTypes: [String]?
+var acceptableContentTypes:​ [String]?
 ```
 
-## responseContentType
+### `responseContentType`
 
 The response `Content-Type` of a `.responseValidationFailed` error.
 
 ``` swift
-var responseContentType: String?
+var responseContentType:​ String?
 ```
 
-## responseCode
+### `responseCode`
 
 The response code of a `.responseValidationFailed` error.
 
 ``` swift
-var responseCode: Int?
+var responseCode:​ Int?
 ```
 
-## failedStringEncoding
+### `failedStringEncoding`
 
 The `String.Encoding` associated with a failed `.stringResponse()` call.
 
 ``` swift
-var failedStringEncoding: String.Encoding?
+var failedStringEncoding:​ String.Encoding?
 ```
 
-## sourceURL
+### `sourceURL`
 
 The `source` URL of a `.downloadedFileMoveFailed` error.
 
 ``` swift
-var sourceURL: URL?
+var sourceURL:​ URL?
 ```
 
-## destinationURL
+### `destinationURL`
 
 The `destination` URL of a `.downloadedFileMoveFailed` error.
 
 ``` swift
-var destinationURL: URL?
+var destinationURL:​ URL?
 ```
 
-## errorDescription
+### `errorDescription`
 
 ``` swift
-var errorDescription: String?
-```
-
-## Methods
-
-## asAFError(orFailWith:file:line:)
-
-Returns the instance cast as an `AFError`. If casting fails, a `fatalError` with the specified `message` is thrown.
-
-``` swift
-public func asAFError(orFailWith message: @autoclosure () -> String, file: StaticString = #file, line: UInt = #line) -> AFError
+var errorDescription:​ String?
 ```

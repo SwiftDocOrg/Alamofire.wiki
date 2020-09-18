@@ -5,27 +5,31 @@ host provided by the challenge. Applications are encouraged to always validate t
 to guarantee the validity of the server's certificate chain.
 
 ``` swift
-public final class DefaultTrustEvaluator: ServerTrustEvaluating
+public final class DefaultTrustEvaluator:​ ServerTrustEvaluating
 ```
 
-[`ServerTrustEvaluating`](ServerTrustEvaluating)
+## Inheritance
+
+[`ServerTrustEvaluating`](./ServerTrustEvaluating)
 
 ## Initializers
 
-## init(validateHost:)
+### `init(validateHost:​)`
 
 Creates a `DefaultTrustEvaluator`.
 
 ``` swift
-public init(validateHost: Bool = true)
+public init(validateHost:​ Bool = true)
 ```
 
-  - Parameter validateHost: Determines whether or not the evaluator should validate the host. `true` by default.
+#### Parameters
+
+  - validateHost:​ Determines whether or not the evaluator should validate the host. `true` by default.
 
 ## Methods
 
-## evaluate(\_:forHost:)
+### `evaluate(_:​forHost:​)`
 
 ``` swift
-public func evaluate(_ trust: SecTrust, forHost host: String) throws
+public func evaluate(_ trust:​ SecTrust, forHost host:​ String) throws
 ```

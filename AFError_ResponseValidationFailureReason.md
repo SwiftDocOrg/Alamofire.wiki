@@ -8,7 +8,7 @@ public enum ResponseValidationFailureReason
 
 ## Enumeration Cases
 
-## dataFileNil
+### `dataFileNil`
 
 The data file containing the server response did not exist.
 
@@ -16,43 +16,43 @@ The data file containing the server response did not exist.
 case dataFileNil
 ```
 
-## dataFileReadFailed
+### `dataFileReadFailed`
 
 The data file containing the server response at the associated `URL` could not be read.
 
 ``` swift
-case dataFileReadFailed(at: URL)
+case dataFileReadFailed(at:​ URL)
 ```
 
-## missingContentType
+### `missingContentType`
 
 The response did not contain a `Content-Type` and the `acceptableContentTypes` provided did not contain a
 wildcard type.
 
 ``` swift
-case missingContentType(acceptableContentTypes: [String])
+case missingContentType(acceptableContentTypes:​ [String])
 ```
 
-## unacceptableContentType
+### `unacceptableContentType`
 
 The response `Content-Type` did not match any type in the provided `acceptableContentTypes`.
 
 ``` swift
-case unacceptableContentType(acceptableContentTypes: [String], responseContentType: String)
+case unacceptableContentType(acceptableContentTypes:​ [String], responseContentType:​ String)
 ```
 
-## unacceptableStatusCode
+### `unacceptableStatusCode`
 
 The response status code was not acceptable.
 
 ``` swift
-case unacceptableStatusCode(code: Int)
+case unacceptableStatusCode(code:​ Int)
 ```
 
-## customValidationFailed
+### `customValidationFailed`
 
 Custom response validation failed due to the associated `Error`.
 
 ``` swift
-case customValidationFailed(error: Error)
+case customValidationFailed(error:​ Error)
 ```

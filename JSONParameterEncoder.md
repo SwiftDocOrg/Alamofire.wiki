@@ -3,63 +3,67 @@
 A `ParameterEncoder` that encodes types as JSON body data.
 
 ``` swift
-open class JSONParameterEncoder: ParameterEncoder
+open class JSONParameterEncoder:​ ParameterEncoder
 ```
 
 If no `Content-Type` header is already set on the provided `URLRequest`s, it's set to `application/json`.
 
-[`ParameterEncoder`](ParameterEncoder)
+## Inheritance
+
+[`ParameterEncoder`](./ParameterEncoder)
 
 ## Initializers
 
-## init(encoder:)
+### `init(encoder:​)`
 
 Creates an instance with the provided `JSONEncoder`.
 
 ``` swift
-public init(encoder: JSONEncoder = JSONEncoder())
+public init(encoder:​ JSONEncoder = JSONEncoder())
 ```
 
-  - Parameter encoder: The `JSONEncoder`. `JSONEncoder()` by default.
+#### Parameters
+
+  - encoder:​ The `JSONEncoder`. `JSONEncoder()` by default.
 
 ## Properties
 
-## \`default\`
+### `` `default` ``
 
 Returns an encoder with default parameters.
 
 ``` swift
-var `default`: JSONParameterEncoder
+var `default`:​ JSONParameterEncoder
 ```
 
-## prettyPrinted
+### `prettyPrinted`
 
 Returns an encoder with `JSONEncoder.outputFormatting` set to `.prettyPrinted`.
 
 ``` swift
-var prettyPrinted: JSONParameterEncoder
+var prettyPrinted:​ JSONParameterEncoder
 ```
 
-## sortedKeys
+### `sortedKeys`
 
 Returns an encoder with `JSONEncoder.outputFormatting` set to `.sortedKeys`.
 
 ``` swift
-var sortedKeys: JSONParameterEncoder
+var sortedKeys:​ JSONParameterEncoder
 ```
 
-## encoder
+### `encoder`
 
 `JSONEncoder` used to encode parameters.
 
 ``` swift
-let encoder: JSONEncoder
+let encoder:​ JSONEncoder
 ```
 
 ## Methods
 
-## encode(\_:into:)
+### `encode(_:​into:​)`
 
 ``` swift
-open func encode<Parameters: Encodable>(_ parameters: Parameters?, into request: URLRequest) throws  -> URLRequest
+open func encode<Parameters:​ Encodable>(_ parameters:​ Parameters?, into request:​ URLRequest) throws -> URLRequest
 ```

@@ -6,14 +6,14 @@ Protocol describing the `af` extension points for Alamofire extended types.
 public protocol AlamofireExtended
 ```
 
-## Required Properties
+## Requirements
 
 ## af
 
 Static Alamofire extension point.
 
 ``` swift
-var af: AlamofireExtension<ExtendedType>.Type
+var af:​ AlamofireExtension<ExtendedType>.Type
 ```
 
 ## af
@@ -21,37 +21,5 @@ var af: AlamofireExtension<ExtendedType>.Type
 Instance Alamofire extension point.
 
 ``` swift
-var af: AlamofireExtension<ExtendedType>
-```
-
-## af
-
-Static Alamofire extension point.
-
-``` swift
-var af: AlamofireExtension<Self>.Type
-```
-
-## af
-
-Instance Alamofire extension point.
-
-``` swift
-var af: AlamofireExtension<Self>
-```
-
-## af
-
-Static Alamofire extension point.
-
-``` swift
-var af: AlamofireExtension<Self>.Type
-```
-
-## af
-
-Instance Alamofire extension point.
-
-``` swift
-var af: AlamofireExtension<Self>
+var af:​ AlamofireExtension<ExtendedType>
 ```

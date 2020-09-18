@@ -8,18 +8,18 @@ public enum Downloadable
 
 ## Enumeration Cases
 
-## request
+### `request`
 
 Download should be started from the `URLRequest` produced by the associated `URLRequestConvertible` value.
 
 ``` swift
-case request(: URLRequestConvertible)
+case request(:​ URLRequestConvertible)
 ```
 
-## resumeData
+### `resumeData`
 
 Download should be started from the associated resume `Data` value.
 
 ``` swift
-case resumeData(: Data)
+case resumeData(:​ Data)
 ```

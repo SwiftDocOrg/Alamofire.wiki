@@ -6,24 +6,20 @@ The underlying reason the `.parameterEncoderFailed` error occurred.
 public enum ParameterEncoderFailureReason
 ```
 
-## Nested Types
-
-  - [AFError.ParameterEncoderFailureReason.RequiredComponent](AFError_ParameterEncoderFailureReason_RequiredComponent)
-
 ## Enumeration Cases
 
-## missingRequiredComponent
+### `missingRequiredComponent`
 
 A `RequiredComponent` was missing during encoding.
 
 ``` swift
-case missingRequiredComponent(: RequiredComponent)
+case missingRequiredComponent(:​ RequiredComponent)
 ```
 
-## encoderFailed
+### `encoderFailed`
 
 The underlying encoder failed with the associated error.
 
 ``` swift
-case encoderFailed(error: Error)
+case encoderFailed(error:​ Error)
 ```

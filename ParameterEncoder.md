@@ -6,24 +6,20 @@ A type that can encode any `Encodable` type into a `URLRequest`.
 public protocol ParameterEncoder
 ```
 
-## Conforming Types
+## Requirements
 
-\[\`JSONParameterEncoder\`\](JSONParameterEncoder), \[\`URLEncodedFormParameterEncoder\`\](URLEncodedFormParameterEncoder)
-
-## Required Methods
-
-## encode(\_:into:)
+## encode(\_:​into:​)
 
 Encode the provided `Encodable` parameters into `request`.
 
 ``` swift
-func encode<Parameters: Encodable>(_ parameters: Parameters?, into request: URLRequest) throws  -> URLRequest
+func encode<Parameters:​ Encodable>(_ parameters:​ Parameters?, into request:​ URLRequest) throws -> URLRequest
 ```
 
 ### Parameters
 
-  - parameters: The `Encodable` parameter value.
-  - request: The `URLRequest` into which to encode the parameters.
+  - parameters:​ The `Encodable` parameter value.
+  - request:​ The `URLRequest` into which to encode the parameters.
 
 ### Throws
 

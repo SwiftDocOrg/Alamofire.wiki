@@ -6,18 +6,14 @@ A type that can produce an `UploadRequest.Uploadable` value.
 public protocol UploadableConvertible
 ```
 
-## Conforming Types
-
-\[\`UploadRequest.Uploadable\`\](UploadRequest\_Uploadable)
-
-## Required Methods
+## Requirements
 
 ## createUploadable()
 
 Produces an `UploadRequest.Uploadable` value from the instance.
 
 ``` swift
-func createUploadable() throws  -> UploadRequest.Uploadable
+func createUploadable() throws -> UploadRequest.Uploadable
 ```
 
 ### Throws

@@ -7,54 +7,54 @@ response.
 public struct ResponseCacher
 ```
 
-[`CachedResponseHandler`](CachedResponseHandler)
+## Inheritance
 
-## Nested Types
-
-  - [ResponseCacher.Behavior](ResponseCacher_Behavior)
+[`CachedResponseHandler`](./CachedResponseHandler)
 
 ## Initializers
 
-## init(behavior:)
+### `init(behavior:​)`
 
 Creates a `ResponseCacher` instance from the `Behavior`.
 
 ``` swift
-public init(behavior: Behavior)
+public init(behavior:​ Behavior)
 ```
 
-  - Parameter behavior: The `Behavior`.
+#### Parameters
+
+  - behavior:​ The `Behavior`.
 
 ## Properties
 
-## cache
+### `cache`
 
 Returns a `ResponseCacher` with a follow `Behavior`.
 
 ``` swift
-let cache = ResponseCacher(behavior: .cache)
+let cache
 ```
 
-## doNotCache
+### `doNotCache`
 
 Returns a `ResponseCacher` with a do not follow `Behavior`.
 
 ``` swift
-let doNotCache = ResponseCacher(behavior: .doNotCache)
+let doNotCache
 ```
 
-## behavior
+### `behavior`
 
 The `Behavior` of the `ResponseCacher`.
 
 ``` swift
-let behavior: Behavior
+let behavior:​ Behavior
 ```
 
 ## Methods
 
-## dataTask(\_:willCacheResponse:completion:)
+### `dataTask(_:​willCacheResponse:​completion:​)`
 
 ``` swift
-public func dataTask(_ task: URLSessionDataTask, willCacheResponse response: CachedURLResponse, completion: @escaping (CachedURLResponse?) -> Void)
+public func dataTask(_ task:​ URLSessionDataTask, willCacheResponse response:​ CachedURLResponse, completion:​ @escaping (CachedURLResponse?) -> Void)
 ```

@@ -6,39 +6,41 @@ Type describing the origin of the upload, whether `Data`, file, or stream.
 public enum Uploadable
 ```
 
-[`UploadableConvertible`](UploadableConvertible)
+## Inheritance
+
+[`UploadableConvertible`](./UploadableConvertible)
 
 ## Enumeration Cases
 
-## data
+### `data`
 
 Upload from the provided `Data` value.
 
 ``` swift
-case data(: Data)
+case data(:​ Data)
 ```
 
-## file
+### `file`
 
 Upload from the provided file `URL`, as well as a `Bool` determining whether the source file should be
 automatically removed once uploaded.
 
 ``` swift
-case file(: URL, shouldRemove: Bool)
+case file(:​ URL, shouldRemove:​ Bool)
 ```
 
-## stream
+### `stream`
 
 Upload from the provided `InputStream`.
 
 ``` swift
-case stream(: InputStream)
+case stream(:​ InputStream)
 ```
 
 ## Methods
 
-## createUploadable()
+### `createUploadable()`
 
 ``` swift
-public func createUploadable() throws  -> UploadRequest.Uploadable
+public func createUploadable() throws -> UploadRequest.Uploadable
 ```

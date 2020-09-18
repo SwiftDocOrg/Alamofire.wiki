@@ -7,37 +7,35 @@ Apple platforms did not start testing for revoked certificates automatically unt
 environments to guarantee the validity of the server's certificate chain.
 
 ``` swift
-public final class RevocationTrustEvaluator: ServerTrustEvaluating
+public final class RevocationTrustEvaluator:​ ServerTrustEvaluating
 ```
 
-[`ServerTrustEvaluating`](ServerTrustEvaluating)
+## Inheritance
 
-## Nested Types
-
-  - [RevocationTrustEvaluator.Options](RevocationTrustEvaluator_Options)
+[`ServerTrustEvaluating`](./ServerTrustEvaluating)
 
 ## Initializers
 
-## init(performDefaultValidation:validateHost:options:)
+### `init(performDefaultValidation:​validateHost:​options:​)`
 
 Creates a `RevocationTrustEvaluator`.
 
 ``` swift
-public init(performDefaultValidation: Bool = true, validateHost: Bool = true, options: Options = .any)
+public init(performDefaultValidation:​ Bool = true, validateHost:​ Bool = true, options:​ Options = .any)
 ```
 
-> Note: Default and host validation will fail when using this evaluator with self-signed certificates. Use `PinnedCertificatesTrustEvaluator` if you need to use self-signed certificates.
+> 
 
-### Parameters
+#### Parameters
 
-  - performDefaultValidation: Determines whether default validation should be performed in addition to evaluating the pinned certificates. `true` by default.
-  - validateHost: Determines whether or not the evaluator should validate the host, in addition to performing the default evaluation, even if `performDefaultValidation` is `false`. `true` by default.
-  - options: The `Options` to use to check the revocation status of the certificate. `.any` by default.
+  - performDefaultValidation:​ Determines whether default validation should be performed in addition to evaluating the pinned certificates. `true` by default.
+  - validateHost:​ Determines whether or not the evaluator should validate the host, in addition to performing the default evaluation, even if `performDefaultValidation` is `false`. `true` by default.
+  - options:​ The `Options` to use to check the revocation status of the certificate. `.any` by default.
 
 ## Methods
 
-## evaluate(\_:forHost:)
+### `evaluate(_:​forHost:​)`
 
 ``` swift
-public func evaluate(_ trust: SecTrust, forHost host: String) throws
+public func evaluate(_ trust:​ SecTrust, forHost host:​ String) throws
 ```

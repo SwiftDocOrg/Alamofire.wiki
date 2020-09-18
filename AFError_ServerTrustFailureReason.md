@@ -6,21 +6,17 @@ Underlying reason a server trust evaluation error occurred.
 public enum ServerTrustFailureReason
 ```
 
-## Nested Types
-
-  - [AFError.ServerTrustFailureReason.Output](AFError_ServerTrustFailureReason_Output)
-
 ## Enumeration Cases
 
-## noRequiredEvaluator
+### `noRequiredEvaluator`
 
 No `ServerTrustEvaluator` was found for the associated host.
 
 ``` swift
-case noRequiredEvaluator(host: String)
+case noRequiredEvaluator(host:​ String)
 ```
 
-## noCertificatesFound
+### `noCertificatesFound`
 
 No certificates were found with which to perform the trust evaluation.
 
@@ -28,7 +24,7 @@ No certificates were found with which to perform the trust evaluation.
 case noCertificatesFound
 ```
 
-## noPublicKeysFound
+### `noPublicKeysFound`
 
 No public keys were found with which to perform the trust evaluation.
 
@@ -36,23 +32,23 @@ No public keys were found with which to perform the trust evaluation.
 case noPublicKeysFound
 ```
 
-## policyApplicationFailed
+### `policyApplicationFailed`
 
 During evaluation, application of the associated `SecPolicy` failed.
 
 ``` swift
-case policyApplicationFailed(trust: SecTrust, policy: SecPolicy, status: OSStatus)
+case policyApplicationFailed(trust:​ SecTrust, policy:​ SecPolicy, status:​ OSStatus)
 ```
 
-## settingAnchorCertificatesFailed
+### `settingAnchorCertificatesFailed`
 
 During evaluation, setting the associated anchor certificates failed.
 
 ``` swift
-case settingAnchorCertificatesFailed(status: OSStatus, certificates: [SecCertificate])
+case settingAnchorCertificatesFailed(status:​ OSStatus, certificates:​ [SecCertificate])
 ```
 
-## revocationPolicyCreationFailed
+### `revocationPolicyCreationFailed`
 
 During evaluation, creation of the revocation policy failed.
 
@@ -60,58 +56,58 @@ During evaluation, creation of the revocation policy failed.
 case revocationPolicyCreationFailed
 ```
 
-## trustEvaluationFailed
+### `trustEvaluationFailed`
 
 `SecTrust` evaluation failed with the associated `Error`, if one was produced.
 
 ``` swift
-case trustEvaluationFailed(error: Error?)
+case trustEvaluationFailed(error:​ Error?)
 ```
 
-## defaultEvaluationFailed
+### `defaultEvaluationFailed`
 
 Default evaluation failed with the associated `Output`.
 
 ``` swift
-case defaultEvaluationFailed(output: Output)
+case defaultEvaluationFailed(output:​ Output)
 ```
 
-## hostValidationFailed
+### `hostValidationFailed`
 
 Host validation failed with the associated `Output`.
 
 ``` swift
-case hostValidationFailed(output: Output)
+case hostValidationFailed(output:​ Output)
 ```
 
-## revocationCheckFailed
+### `revocationCheckFailed`
 
 Revocation check failed with the associated `Output` and options.
 
 ``` swift
-case revocationCheckFailed(output: Output, options: RevocationTrustEvaluator.Options)
+case revocationCheckFailed(output:​ Output, options:​ RevocationTrustEvaluator.Options)
 ```
 
-## certificatePinningFailed
+### `certificatePinningFailed`
 
 Certificate pinning failed.
 
 ``` swift
-case certificatePinningFailed(host: String, trust: SecTrust, pinnedCertificates: [SecCertificate], serverCertificates: [SecCertificate])
+case certificatePinningFailed(host:​ String, trust:​ SecTrust, pinnedCertificates:​ [SecCertificate], serverCertificates:​ [SecCertificate])
 ```
 
-## publicKeyPinningFailed
+### `publicKeyPinningFailed`
 
 Public key pinning failed.
 
 ``` swift
-case publicKeyPinningFailed(host: String, trust: SecTrust, pinnedKeys: [SecKey], serverKeys: [SecKey])
+case publicKeyPinningFailed(host:​ String, trust:​ SecTrust, pinnedKeys:​ [SecKey], serverKeys:​ [SecKey])
 ```
 
-## customEvaluationFailed
+### `customEvaluationFailed`
 
 Custom server trust evaluation failed due to the associated `Error`.
 
 ``` swift
-case customEvaluationFailed(error: Error)
+case customEvaluationFailed(error:​ Error)
 ```

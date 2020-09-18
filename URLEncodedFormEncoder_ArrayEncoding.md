@@ -8,7 +8,7 @@ public enum ArrayEncoding
 
 ## Enumeration Cases
 
-## brackets
+### `brackets`
 
 An empty set of square brackets ("\[\]") are appended to the key for every value. This is the default encoding.
 
@@ -16,7 +16,7 @@ An empty set of square brackets ("\[\]") are appended to the key for every value
 case brackets
 ```
 
-## noBrackets
+### `noBrackets`
 
 No brackets are appended to the key and the key is encoded as is.
 

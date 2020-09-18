@@ -7,18 +7,14 @@ Types adopting the `URLConvertible` protocol can be used to construct `URL`s, wh
 public protocol URLConvertible
 ```
 
-## Conforming Types
-
-\`String\`, \`URL\`, \`URLComponents\`
-
-## Required Methods
+## Requirements
 
 ## asURL()
 
 Returns a `URL` from the conforming instance or throws.
 
 ``` swift
-func asURL() throws  -> URL
+func asURL() throws -> URL
 ```
 
 ### Throws
